@@ -198,6 +198,7 @@ class _FacilityDataContentEmpState extends State<FacilityDataContentEmp> {
 
     final permissions =
         employeeCubit.selectedPermissions ?? employeeCubit.emptyPermissions;
+    if (!_validPetrolBranch(permissions.petrol)) return;
 
     final request = CreateUserEmpRequest(
       userid: current.userid,
@@ -294,6 +295,8 @@ class _FacilityDataContentEmpState extends State<FacilityDataContentEmp> {
     final employeeCubit = context.read<ProviderEmployeesCubit>();
     final permissions =
         employeeCubit.selectedPermissions ?? employeeCubit.emptyPermissions;
+    if (!_validPetrolBranch(permissions.petrol)) return;
+
     final authCubit = context.read<AuthCubit>();
     final user = await AuthLocalStorage.getUser();
 
@@ -320,6 +323,17 @@ class _FacilityDataContentEmpState extends State<FacilityDataContentEmp> {
     );
 
     authCubit.signupEmp(request);
+  }
+
+  bool _validPetrolBranch(bool? petrol) {
+    if (petrol != true) return true;
+    if (selectedBranchId > 0 &&
+        getIt<BranchCubit>().branches.any((branch) =>
+            branch.branchId == selectedBranchId && branch.isActive == true)) {
+      return true;
+    }
+    AppSnackBar.showError(AppLanguageKeys.petrolPermissionNeedsBranch);
+    return false;
   }
 
   @override

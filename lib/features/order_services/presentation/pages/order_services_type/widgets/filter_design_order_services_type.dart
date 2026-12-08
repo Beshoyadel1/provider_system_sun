@@ -1,6 +1,8 @@
 import 'package:sun_web_system/core/language/localized_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sun_web_system/core/api/dio_function/api_constants.dart';
+import 'package:sun_web_system/features/petroleum_service/presentation/pages/petrol_order_row.dart';
 import '../../../../../../../../../core/theming/colors.dart';
 import '../../../../../../../../../core/theming/text_styles.dart';
 import '../../../../../../../../../features/cars_haraj_page/data/model/internal_orders_filter/internal_orders_filter.dart';
@@ -53,6 +55,9 @@ class FilterDesignOrderServicesType extends StatelessWidget {
                   separatorBuilder: (_, __) => const SizedBox(height: 5),
                   itemBuilder: (context, index) {
                     final order = orders[index];
+                    if (serviceId == MainCategoryConstants.petrolMainID) {
+                      return PetrolOrderRow(order: order);
+                    }
 
                     final service = order.displayService;
 

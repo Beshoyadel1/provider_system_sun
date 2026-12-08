@@ -675,6 +675,11 @@ class AppLocalizations {
 
       //New Adds ///
       AppLanguageKeys.petroleum: 'البترول',
+      AppLanguageKeys.petrolShifts: 'الورديات والتسوية',
+      AppLanguageKeys.petrolPermissionNeedsBranch:
+          'اختر فرعًا للموظف لتفعيل صلاحية البترول',
+      AppLanguageKeys.cancelPetrolFill: 'إلغاء تعبئة الوقود خلال ٥ دقائق',
+      AppLanguageKeys.companyPostpaid: 'آجل شركة',
       AppLanguageKeys.languageKey: 'عربي',
       AppLanguageKeys.dashBoardPageKey: 'الرئيسية',
       AppLanguageKeys.securityPageKey: 'الحمايه',
@@ -2261,6 +2266,11 @@ class AppLocalizations {
       //End//
       //New Adds///
       AppLanguageKeys.petroleum: 'Petroleum',
+      AppLanguageKeys.petrolShifts: 'Shifts and settlement',
+      AppLanguageKeys.petrolPermissionNeedsBranch:
+          'Select an employee branch to enable the fuel permission',
+      AppLanguageKeys.cancelPetrolFill: 'Cancel fuel fills within 5 minutes',
+      AppLanguageKeys.companyPostpaid: 'Company postpaid',
       AppLanguageKeys.languageKey: 'English',
       AppLanguageKeys.dashBoardPageKey: 'Dashboard',
       AppLanguageKeys.securityPageKey: 'Security',

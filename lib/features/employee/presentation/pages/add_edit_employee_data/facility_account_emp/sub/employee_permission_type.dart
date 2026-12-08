@@ -16,6 +16,7 @@ enum EmployeePermissionType {
   spareParts,
   servicePackage,
   petrol,
+  cancelPetrolFill,
 }
 
 class PermissionWithIconText extends StatelessWidget {
@@ -62,6 +63,8 @@ class PermissionWithIconText extends StatelessWidget {
 
       case EmployeePermissionType.petrol:
         return permissions.petrol ?? false;
+      case EmployeePermissionType.cancelPetrolFill:
+        return permissions.cancelPetrolFill ?? false;
     }
   }
 
@@ -106,6 +109,9 @@ class PermissionWithIconText extends StatelessWidget {
 
       case EmployeePermissionType.petrol:
         cubit.setPetrol(value);
+        break;
+      case EmployeePermissionType.cancelPetrolFill:
+        cubit.updatePermission(cancelPetrolFill: value);
         break;
     }
   }

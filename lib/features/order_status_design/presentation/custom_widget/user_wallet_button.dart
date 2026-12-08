@@ -54,6 +54,8 @@ class UserWalletButton extends StatelessWidget {
         );
       case PaymentMethodType.savedCard:
         return (image: null, title: AppLanguageKeys.savedPaymentCard);
+      case PaymentMethodType.companyPostpaid:
+        return (image: null, title: AppLanguageKeys.companyPostpaid);
 
       default:
         return (

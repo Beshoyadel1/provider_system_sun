@@ -589,6 +589,7 @@ class PaymentMethodType {
   static const int applePay = 4;
   static const int points = 5;
   static const int savedCard = 6;
+  static const int companyPostpaid = 7;
 }
 
 class PointsTransactionType {

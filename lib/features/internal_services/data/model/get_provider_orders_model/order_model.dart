@@ -24,6 +24,12 @@ class OrderModel {
   final List<ServicePackageModel>? servicePackages;
   final dynamic car;
   final bool? isDeliveryOrder;
+  final String? petrolEmployeeName;
+  final String? petrolCompanyName;
+  final String? petrolFuelName;
+  final String? petrolPumpNo;
+  final num? petrolLiters;
+  final bool? petrolSettled;
 
   OrderModel({
     this.id,
@@ -45,6 +51,12 @@ class OrderModel {
     this.servicePackages,
     this.car,
     this.isDeliveryOrder,
+    this.petrolEmployeeName,
+    this.petrolCompanyName,
+    this.petrolFuelName,
+    this.petrolPumpNo,
+    this.petrolLiters,
+    this.petrolSettled,
   });
 
   /// Some orders have billed services but no category in `services`.
@@ -121,6 +133,14 @@ class OrderModel {
       car: p['car'] ?? car,
       isDeliveryOrder:
           p['isdeliveryorder'] is bool ? p['isdeliveryorder'] : isDeliveryOrder,
+      petrolEmployeeName: text('employeename', petrolEmployeeName),
+      petrolCompanyName: text('companyname', petrolCompanyName),
+      petrolFuelName: text('fuelname', petrolFuelName),
+      petrolPumpNo: text('pumpno', petrolPumpNo),
+      petrolLiters: num.tryParse('${p['liters']}') ?? petrolLiters,
+      petrolSettled: p.containsKey('settlementid')
+          ? (number('settlementid', null) ?? 0) > 0
+          : petrolSettled,
     );
   }
 
@@ -151,6 +171,14 @@ class OrderModel {
       car: json['car'],
       isDeliveryOrder:
           json['isDeliveryOrder'] is bool ? json['isDeliveryOrder'] : null,
+      petrolEmployeeName: json['employeeName']?.toString(),
+      petrolCompanyName: json['companyName']?.toString(),
+      petrolFuelName: json['fuelName']?.toString(),
+      petrolPumpNo: json['pumpNo']?.toString(),
+      petrolLiters: num.tryParse('${json['liters']}'),
+      petrolSettled: json.containsKey('settlementId')
+          ? (int.tryParse('${json['settlementId']}') ?? 0) > 0
+          : null,
     );
   }
 }

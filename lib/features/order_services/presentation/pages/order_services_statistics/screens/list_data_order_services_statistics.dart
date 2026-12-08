@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sun_web_system/core/api/dio_function/api_constants.dart';
 import '../../../../../../../../../core/cubit/app_cubit/app_cubit.dart';
 import '../../../../../../../../../core/utilies/map_of_all_app.dart';
 import '../../../../../../../../../features/internal_services/presentation/cubit/loading_dashboard/loading_dashboard_cubit.dart';
@@ -21,6 +22,7 @@ class ListDataOrderServicesStatistics extends StatelessWidget {
     bool isMobileCustom = size.width <= 720;
     bool isMobile = size.width <= ValuesOfAllApp.mobileWidth+200&&
         size.width>720;
+    final petrol = serviceId == MainCategoryConstants.petrolMainID;
     return BlocBuilder<InternalOrdersCubit, InternalOrdersState>(
       builder: (context, state) {
         return Column(
@@ -36,7 +38,7 @@ class ListDataOrderServicesStatistics extends StatelessWidget {
               serviceId:serviceId,
                 branchId:branchId
             ),
-            if ((isMobile&&!isMobileCustom))
+            if (!petrol && isMobile && !isMobileCustom)
               const Column(
                 spacing: 10,
                 children: [
@@ -51,7 +53,7 @@ class ListDataOrderServicesStatistics extends StatelessWidget {
                 ],
               ),
 
-            if ((!isMobile&&isMobileCustom))
+            if (!petrol && !isMobile && isMobileCustom)
               const Column(
                 spacing: 10,
                 children: [

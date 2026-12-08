@@ -637,6 +637,10 @@ class AppLanguageKeys {
   //End//
   //New Adds///
   static const String petroleum = 'petroleum';
+  static const String petrolShifts = 'petrolShifts';
+  static const String petrolPermissionNeedsBranch = 'petrolPermissionNeedsBranch';
+  static const String cancelPetrolFill = 'cancelPetrolFill';
+  static const String companyPostpaid = 'companyPostpaid';
   static const String languageKey = 'Language';
   static const String dashBoardPageKey = PagesOfAllApp.dashboardPage;
   static const String securityPageKey = PagesOfAllApp.securityPage;

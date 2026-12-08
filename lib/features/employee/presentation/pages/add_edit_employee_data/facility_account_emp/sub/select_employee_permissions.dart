@@ -87,6 +87,12 @@ class SelectEmployeePermissions extends StatelessWidget {
             icon: Icons.local_gas_station_outlined,
             readOnly: !isEditMode,
           ),
+          if (permissions.petrol == true || permissions.cancelPetrolFill == true)
+            const PermissionWithIconText(
+              permission: EmployeePermissionType.cancelPetrolFill,
+              text: AppLanguageKeys.cancelPetrolFill,
+              icon: Icons.undo,
+            ),
         ];
 
         // ==========================================
@@ -106,6 +112,16 @@ class SelectEmployeePermissions extends StatelessWidget {
         // ==========================================
 
         final selectedPermissions = <Widget>[];
+        if (permissions.cancelPetrolFill == true) {
+          selectedPermissions.add(
+            const PermissionWithIconText(
+              permission: EmployeePermissionType.cancelPetrolFill,
+              text: AppLanguageKeys.cancelPetrolFill,
+              icon: Icons.undo,
+              readOnly: true,
+            ),
+          );
+        }
 
         if (permissions.acceptallorders == true) {
           selectedPermissions.add(

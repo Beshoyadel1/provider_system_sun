@@ -5,6 +5,8 @@ import 'package:sun_web_system/features/cars_haraj_page/presentation/ui/car_hara
 import 'package:sun_web_system/features/cars_haraj_page/presentation/ui/cars_haraj_statistics_page/cars_haraj_statistics_page.dart';
 import 'package:sun_web_system/features/communication_and_policies_pages/presentation/pages/first_screen_communication_and_policies_pages/first_screen_communication_and_policies_pages.dart';
 import 'package:sun_web_system/features/employee/presentation/pages/view_employee_data/view_employee_data.dart';
+import 'package:sun_web_system/core/api/dio_function/api_constants.dart';
+import 'package:sun_web_system/features/petroleum_service/presentation/pages/petrol_shifts_page.dart';
 import 'package:sun_web_system/features/logout_dashboard/presentation/first_screen_logout_dashboard/logout_dashboard.dart';
 import 'package:sun_web_system/features/order_services/presentation/pages/order_services_statistics/order_services_statistics.dart';
 import 'package:sun_web_system/features/order_services/presentation/pages/order_services_type/ui/order_services_type_page.dart';
@@ -216,6 +218,7 @@ class PagesOfAllApp {
   static const int viewEmployeesPageNumber = 534;
   static const int viewAllWarrantyNumber = 535;
   static const int serviceRequestsPageNumber = 536;
+  static const int petrolShiftsPageNumber = 537;
 }
 
 List<PageNodeModel> appPages = [];
@@ -297,6 +300,15 @@ void getPages(BuildContext context, int branchId) {
                 branchId: branchId,
               ),
             ),
+            if (serviceId == MainCategoryConstants.petrolMainID)
+              PageNodeModel(
+                name: AppLanguageKeys.petrolShifts,
+                number: PagesOfAllApp.petrolShiftsPageNumber,
+                page: PetrolShiftsPage(
+                  key: ValueKey('petrol_shifts_$branchId'),
+                  branchId: branchId,
+                ),
+              ),
           ],
         );
       },
