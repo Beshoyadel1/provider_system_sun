@@ -256,6 +256,10 @@ class AppLanguageKeys {
   static const String electricity = 'electricity';
   static const String hybrid = 'hybrid';
   static const String searchTheMap = 'searchTheMap';
+  static const String mapSearchUnavailable = 'mapSearchUnavailable';
+  static const String currentLocationUnavailable = 'currentLocationUnavailable';
+  static const String mapZoomIn = 'mapZoomIn';
+  static const String mapZoomOut = 'mapZoomOut';
   static const String branchNationalAddress = 'branchNationalAddress';
   static const String pleaseSelectImage = 'pleaseSelectImage';
   static const String editEmployee = 'editEmployee';

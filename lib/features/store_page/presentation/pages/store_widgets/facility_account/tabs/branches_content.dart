@@ -1,6 +1,7 @@
 import 'package:sun_web_system/core/language/localized_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:sun_web_system/features/store_page/presentation/bloc/branch_cubit/branch_cubit.dart';
 import 'package:sun_web_system/features/store_page/presentation/bloc/branch_cubit/branch_state.dart';
 import 'package:sun_web_system/features/store_page/presentation/bloc/location_cubit/location_cubit.dart';
@@ -12,27 +13,40 @@ class BranchesContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => LocationCubit(),
-      child: BlocBuilder<BranchCubit, BranchState>(
-        builder: (context, state) {
-          if (state is BranchLoading) {
-            return const Center(child: CircularProgressIndicator());
-          }
+    return BlocBuilder<BranchCubit, BranchState>(
+      builder: (context, state) {
+        if (state is BranchLoading) {
+          return const Center(child: CircularProgressIndicator());
+        }
 
-          if (state is BranchError) {
-            return Center(child: LocalizedText(state.message));
-          }
+        if (state is BranchError) {
+          return Center(child: LocalizedText(state.message));
+        }
 
-          if (state is BranchSuccess) {
-            return state.isAdding
-                ? const AddBranchUI()
-                : BranchesAddedUi(state:state);
-          }
+        if (state is BranchSuccess) {
+          if (!state.isAdding) return BranchesAddedUi(state: state);
 
-          return const SizedBox();
-        },
-      ),
+          final editingId = state.editingBranchId;
+          final branch = editingId == null
+              ? null
+              : state.branches
+                  .where((item) => item.branchId == editingId)
+                  .firstOrNull;
+          final lat = branch?.lat;
+          final lng = branch?.long;
+          final savedLocation =
+              lat != null && lng != null && (lat != 0 || lng != 0)
+                  ? LatLng(lat, lng)
+                  : null;
+          return BlocProvider(
+            key: ValueKey(editingId),
+            create: (_) => LocationCubit(savedLocation: savedLocation),
+            child: AddBranchUI(branch: branch),
+          );
+        }
+
+        return const SizedBox();
+      },
     );
   }
 }

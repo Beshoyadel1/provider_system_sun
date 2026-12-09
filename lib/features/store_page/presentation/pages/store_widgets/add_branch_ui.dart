@@ -17,7 +17,9 @@ import 'square_map_widget.dart';
 
 
 class AddBranchUI extends StatefulWidget {
-  const AddBranchUI({super.key});
+  const AddBranchUI({super.key, this.branch});
+
+  final ProviderBranchModel? branch;
 
   @override
   State<AddBranchUI> createState() => _AddBranchUIState();
@@ -33,7 +35,27 @@ class _AddBranchUIState extends State<AddBranchUI> {
   final addressLatinController = TextEditingController();
   final searchTheMapController = TextEditingController();
 
-  bool isInit = false;
+  @override
+  void initState() {
+    super.initState();
+    final branch = widget.branch;
+    nationalAddressController.text = branch?.nationalAddress ?? '';
+    nameController.text = branch?.branchName ?? '';
+    latinController.text = branch?.branchLatinName ?? '';
+    addressTextController.text = branch?.addressText ?? '';
+    addressLatinController.text = branch?.addressLatinText ?? '';
+  }
+
+  @override
+  void dispose() {
+    nationalAddressController.dispose();
+    nameController.dispose();
+    latinController.dispose();
+    addressTextController.dispose();
+    addressLatinController.dispose();
+    searchTheMapController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +69,6 @@ class _AddBranchUIState extends State<AddBranchUI> {
           addressTextController.clear();
           addressLatinController.clear();
           searchTheMapController.clear();
-          isInit = false;
         }
 
         if (state is BranchError) {
@@ -58,54 +79,10 @@ class _AddBranchUIState extends State<AddBranchUI> {
       },
       builder: (context, state) {
         final isLoading = state is BranchLoading;
-        final successState = state is BranchSuccess ? state : null;
-
-        final editingId = successState?.editingBranchId;
-        final branches = successState?.branches ?? [];
-
-        ProviderBranchModel? branch;
-
-        if (editingId != null) {
-          branch = branches.firstWhere(
-                (e) => e.branchId == editingId,
-            orElse: () => ProviderBranchModel(),
-          );
-        }
-
-        if (branch != null && editingId != null && !isInit) {
-          nationalAddressController.text =
-              branch.nationalAddress ?? '';
-
-          nameController.text =
-              branch.branchName ?? '';
-
-          latinController.text =
-              branch.branchLatinName ?? '';
-
-          addressTextController.text =
-              branch.addressText ?? '';
-
-          addressLatinController.text =
-              branch.addressLatinText ?? '';
-
-          searchTheMapController.text =
-          "${branch.lat ?? ''}, ${branch.long ?? ''}";
-
-          debugPrint(
-            'Lat: ${branch.lat} , Long: ${branch.long}',
-          );
-
-          if (branch.lat != null &&
-              branch.long != null &&
-              branch.lat != 0 &&
-              branch.long != 0) {
-            context.read<LocationCubit>().setLocation(
-              branch.lat!,
-              branch.long!,
-            );
-          }
-
-          isInit = true;
+        final branch = widget.branch;
+        final locationCubit = context.read<LocationCubit>();
+        void searchMap() {
+          locationCubit.searchLocation(searchTheMapController.text);
         }
 
         return Form(
@@ -124,7 +101,7 @@ class _AddBranchUIState extends State<AddBranchUI> {
                 ),
               ),
               TextInAppWidget(
-                text: editingId != null
+                text: branch != null
                     ? AppLanguageKeys.editKey
                     : AppLanguageKeys.addMainBranchKey,
                 textSize: 20,
@@ -222,39 +199,51 @@ class _AddBranchUIState extends State<AddBranchUI> {
                 },
               ),
 
-              /// Address
-              TextFormFieldWidget(
-                textFormController: searchTheMapController,
-                text: AppLanguageKeys.searchTheMap,
-                hintText: AppLanguageKeys.searchTheMap,
-                isColumn: true,
-                textSize: 16,
-                textColor: AppColors.darkColor,
-                borderColor: AppColors.darkGreyColor,
-                fillColor: AppColors.whiteColor,
-                textFormHeight: 35,
-                validator: (value) =>
-                value == null || value.isEmpty
-                    ? AppLanguageKeys.enterYourData
-                    : null,
-                onChanged: (value) {
-                  if (value.trim().isNotEmpty) {
-                    context
-                        .read<LocationCubit>()
-                        .searchLocation(value.trim());
-                  }
-                },
-              ),
-
-              const TextInAppWidget(
-                text: AppLanguageKeys.confirmBranchLocationKey,
-                textSize: 18,
-              ),
-
-              SizedBox(
-                height: 370,
-                width: 408,
-                child: SquareMapWidget(),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 456),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 10,
+                  children: [
+                    TextFormFieldWidget(
+                      textFormController: searchTheMapController,
+                      text: AppLanguageKeys.searchTheMap,
+                      hintText: AppLanguageKeys.searchTheMap,
+                      isColumn: true,
+                      textSize: 16,
+                      textColor: AppColors.darkColor,
+                      borderColor: AppColors.darkGreyColor,
+                      fillColor: AppColors.whiteColor,
+                      textFormHeight: 35,
+                      suffixIcon: Icons.search,
+                      suffixOnPressed: searchMap,
+                      onEditingComplete: searchMap,
+                      onChanged: (_) => locationCubit.clearSearch(),
+                    ),
+                    BlocBuilder<LocationCubit, LocationState>(
+                      buildWhen: (previous, current) =>
+                          previous.isSearching != current.isSearching ||
+                          previous.searchError != current.searchError,
+                      builder: (context, state) {
+                        if (state.isSearching) {
+                          return const LinearProgressIndicator();
+                        }
+                        final error = state.searchError;
+                        return error == null
+                            ? const SizedBox.shrink()
+                            : LocalizedText(error);
+                      },
+                    ),
+                    const TextInAppWidget(
+                      text: AppLanguageKeys.confirmBranchLocationKey,
+                      textSize: 18,
+                    ),
+                    const SizedBox(
+                      height: 370,
+                      child: SquareMapWidget(),
+                    ),
+                  ],
+                ),
               ),
 
               /// Buttons
@@ -278,23 +267,22 @@ class _AddBranchUIState extends State<AddBranchUI> {
                             AppLanguageKeys.enterYourData);
                         return;
                       }
-                      final locationState =
-                          context.read<LocationCubit>().state;
-
-                      if (locationState is! LocationLoaded) {
+                      final location = locationCubit.state.selectedLocation;
+                      if (location == null) {
                         AppSnackBar.showError(
-                            AppLanguageKeys.enterYourData);
+                          AppLanguageKeys.confirmBranchLocationKey,
+                        );
                         return;
                       }
 
                       /// ✅ EDIT
-                      if (editingId != null && branch != null) {
+                      if (branch != null) {
                         final request = AddBranchRequest(
                           branchId: branch.branchId,
                           branchName: nameController.text,
                           branchLatinName: latinController.text,
-                          lat: locationState.latLng.latitude,
-                          long: locationState.latLng.longitude,
+                          lat: location.latitude,
+                          long: location.longitude,
                           addressText: addressTextController.text,
                           addressLatinText: addressLatinController.text,
                           nationalAddress: nationalAddressController.text,
@@ -310,8 +298,8 @@ class _AddBranchUIState extends State<AddBranchUI> {
                         final request = AddBranchRequest(
                           branchName: nameController.text,
                           branchLatinName: latinController.text,
-                          lat: locationState.latLng.latitude,
-                          long: locationState.latLng.longitude,
+                          lat: location.latitude,
+                          long: location.longitude,
                           addressText: addressTextController.text,
                           addressLatinText: addressLatinController.text,
                           nationalAddress: nationalAddressController.text,
@@ -333,7 +321,7 @@ class _AddBranchUIState extends State<AddBranchUI> {
                       ),
                     )
                         : TextInAppWidget(
-                      text: editingId != null
+                      text: branch != null
                           ? AppLanguageKeys.editKey
                           : AppLanguageKeys.saveKey,
                       textSize: 16,
@@ -345,7 +333,6 @@ class _AddBranchUIState extends State<AddBranchUI> {
                   CustomContainer(
                     isSelected: false,
                     onTap: () {
-                      isInit = false;
                       context.read<BranchCubit>().back();
                     },
                     text: AppLanguageKeys.cancel,

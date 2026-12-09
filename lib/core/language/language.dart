@@ -272,6 +272,11 @@ class AppLocalizations {
       AppLanguageKeys.electricity: 'كهرباء',
       AppLanguageKeys.hybrid: 'هجين',
       AppLanguageKeys.searchTheMap: 'البحث في الخريطة',
+      AppLanguageKeys.mapSearchUnavailable:
+          'البحث في الخريطة غير متاح حاليًا. حاول مرة أخرى.',
+      AppLanguageKeys.currentLocationUnavailable: 'تعذّر تحديد موقعك الحالي.',
+      AppLanguageKeys.mapZoomIn: 'تكبير الخريطة',
+      AppLanguageKeys.mapZoomOut: 'تصغير الخريطة',
       AppLanguageKeys.branchNationalAddress: 'العنوان الوطني للفرع',
       AppLanguageKeys.pleaseSelectImage: 'يرجى اختيار صورة',
       AppLanguageKeys.editEmployee: 'تعديل موظف',
@@ -735,7 +740,7 @@ class AppLocalizations {
       AppLanguageKeys.branchAddressKey: 'عنوان الفرع',
       AppLanguageKeys.addressDetailsKey: 'تفاصيل العنوان',
       AppLanguageKeys.confirmBranchLocationKey:
-          'تأكيد موقع الجغرافي الخاص بالفرع',
+          'اضغط على الخريطة لتحديد موقع الفرع',
       AppLanguageKeys.saveKey: 'حفظ',
       AppLanguageKeys.selectCarModelKey: 'أختر موديل سيارتك',
       AppLanguageKeys.searchCarModelKey: 'يمكنك البحث لاختيار موديل السيارة',
@@ -1854,6 +1859,12 @@ class AppLocalizations {
       AppLanguageKeys.electricity: 'Electricity',
       AppLanguageKeys.hybrid: 'Hybrid',
       AppLanguageKeys.searchTheMap: 'Search the Map',
+      AppLanguageKeys.mapSearchUnavailable:
+          'Map search is currently unavailable. Try again.',
+      AppLanguageKeys.currentLocationUnavailable:
+          'Your current location could not be determined.',
+      AppLanguageKeys.mapZoomIn: 'Zoom in',
+      AppLanguageKeys.mapZoomOut: 'Zoom out',
       AppLanguageKeys.branchNationalAddress: 'Branch National Address',
       AppLanguageKeys.pleaseSelectImage: 'Please select an image',
       AppLanguageKeys.editEmployee: 'Edit Employee',
@@ -2325,7 +2336,7 @@ class AppLocalizations {
       AppLanguageKeys.branchAddressKey: 'Branch address',
       AppLanguageKeys.addressDetailsKey: 'Address details',
       AppLanguageKeys.confirmBranchLocationKey:
-          'Confirm branch geographic location',
+          'Tap the map to select the branch location',
       AppLanguageKeys.saveKey: 'Save',
       AppLanguageKeys.selectCarModelKey: 'Select your car api_functions',
       AppLanguageKeys.searchCarModelKey:
