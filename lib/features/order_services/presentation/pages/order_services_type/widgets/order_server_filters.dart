@@ -26,10 +26,14 @@ class OrderFiltersHeader extends StatelessWidget {
           TextInAppWidget(
               text: AppLanguageKeys.allOrdersKey,
               textSize: 20,
+              maxLines: 2,
+              isEllipsisTextOverflow: true,
               textColor: AppColors.darkColor),
           TextInAppWidget(
               text: AppLanguageKeys.ordersListFromServicesKey,
               textSize: 16,
+              maxLines: 2,
+              isEllipsisTextOverflow: true,
               textColor: AppColors.darkGreyColor),
         ])),
         const SizedBox(width: 12),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sun_web_system/features/service_settings/presentation/bloc/service_visibility_cubit.dart';
 import 'package:sun_web_system/core/language/language_cubit/language_cubit.dart';
 import 'package:sun_web_system/core/theming/colors.dart';
 import 'package:sun_web_system/core/theming/fonts.dart';
@@ -106,6 +107,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
     setState(() => _deleting = true);
     try {
       await widget.writer.deleteProduct(widget.productId);
+      ServiceVisibilityCubit.assignmentsChanged();
       if (mounted) Navigator.pop(context, true);
     } catch (error) {
       if (mounted) {

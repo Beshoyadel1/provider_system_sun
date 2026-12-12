@@ -7,6 +7,7 @@ class PageNodeModel {
   final String name;
   final String? latinName;
   final int number;
+  final int? serviceId;
   final String? image;
   final Uint8List? imageUint8List;
 
@@ -17,6 +18,7 @@ class PageNodeModel {
     required this.name,
     this.latinName,
     required this.number,
+    this.serviceId,
     this.image,
     this.page,
     this.imageUint8List,

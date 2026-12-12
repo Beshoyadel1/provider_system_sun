@@ -9,6 +9,7 @@ import '../../../data/datasource/update_prov_service_datasource/update_prov_serv
 import '../../../data/request/update_prov_service_request/update_prov_service_request.dart';
 import '../../../data/datasource/delete_prov_service_datasource/delete_prov_service_repository.dart';
 import '../../../data/request/delete_prov_service_request/delete_prov_service_request.dart';
+import '../service_visibility_cubit.dart';
 
 typedef ProviderIdLoader = Future<int> Function();
 typedef ProvServicesLoader = Future<List<GetProvServicesResponse>> Function({
@@ -60,7 +61,8 @@ class ProvServicesCubit extends Cubit<ProvServicesState> {
 
     final user = await AuthLocalStorage.getUser();
     final id = user?.userid;
-    if (id == null || id <= 0) throw StateError(AppLanguageKeys.providerNotFound);
+    if (id == null || id <= 0)
+      throw StateError(AppLanguageKeys.providerNotFound);
     return id;
   }
 
@@ -149,6 +151,7 @@ class ProvServicesCubit extends Cubit<ProvServicesState> {
         deleteProvServiceRequest:
             DeleteProvServiceRequest(provServiceId: provServiceId),
       );
+      ServiceVisibilityCubit.assignmentsChanged();
 
       if (isClosed) return;
 
@@ -176,6 +179,7 @@ class ProvServicesCubit extends Cubit<ProvServicesState> {
       await _provServiceUpdater(
         updateProvServiceRequest: request,
       );
+      ServiceVisibilityCubit.assignmentsChanged();
 
       if (isClosed) return;
 

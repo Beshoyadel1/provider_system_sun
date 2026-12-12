@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sun_web_system/core/language/language.dart';
 import 'package:sun_web_system/core/language/language_constant.dart';
 import 'package:sun_web_system/core/setup_git_it.dart';
 import 'package:sun_web_system/core/theming/text_styles.dart';
@@ -26,6 +27,8 @@ class ProviderBranchesDropdown extends StatelessWidget {
             child: TextInAppWidget(
               text: AppLanguageKeys.allBranches,
               textSize: 14,
+              maxLines: 1,
+              isEllipsisTextOverflow: true,
               textColor: AppColors.orangeColor,
               fontWeightIndex: FontSelectionData.regularFontFamily,
             ),
@@ -55,6 +58,8 @@ class ProviderBranchesDropdown extends StatelessWidget {
               child: TextInAppWidget(
                 text: branch.getBranchName(context),
                 textSize: 14,
+                maxLines: 1,
+                isEllipsisTextOverflow: true,
                 textColor: AppColors.orangeColor,
                 fontWeightIndex: FontSelectionData.regularFontFamily,
               ),
@@ -70,7 +75,7 @@ class ProviderBranchesDropdown extends StatelessWidget {
 
         return Container(
           width: double.infinity,
-          height: 42,
+          constraints: const BoxConstraints(minHeight: 48),
           decoration: const BoxDecoration(
             borderRadius: BorderRadius.only(
               topRight: Radius.circular(10),
@@ -117,11 +122,16 @@ class ProviderBranchesDropdown extends StatelessWidget {
 
                     return Align(
                       alignment: AlignmentDirectional.centerStart,
-                      child: TextInAppWidget(
-                        text: text,
-                        textSize: 14,
-                        textColor: AppColors.whiteColor,
-                        fontWeightIndex: FontSelectionData.regularFontFamily,
+                      child: Tooltip(
+                        message: AppLocalizations.of(context).translate(text),
+                        child: TextInAppWidget(
+                          text: text,
+                          textSize: 14,
+                          maxLines: 1,
+                          isEllipsisTextOverflow: true,
+                          textColor: AppColors.whiteColor,
+                          fontWeightIndex: FontSelectionData.regularFontFamily,
+                        ),
                       ),
                     );
                   },

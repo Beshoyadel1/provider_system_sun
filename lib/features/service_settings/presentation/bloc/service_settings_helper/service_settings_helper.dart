@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/cupertino.dart';
+import 'package:sun_web_system/core/api/dio_function/api_constants.dart';
 import 'package:sun_web_system/features/service_settings/presentation/pages/added_maintenance_and_internal_services_in_service_settings/added_maintenance_and_internal_services_in_service_settings.dart';
 import 'package:sun_web_system/features/service_settings/presentation/pages/car_spare_parts_in_service_settings/car_spare_parts_in_service_settings.dart';
 import 'package:sun_web_system/features/service_settings/presentation/pages/internal_maintenance_and_services_in_service_settings/internal_maintenance_and_services_in_service_settings.dart';
@@ -72,12 +73,12 @@ class ServiceSettingsHelper {
             const SharedPackagesInServiceSettings(),
           ),
         );
-      case 5:
+      case MainCategoryConstants.petrolMainID:
         Navigator.push(
           context,
           NavigateToPageWidget(
              PetrolInServiceSettings(
-               imageMemory: imageMemory!,
+              imageMemory: imageMemory,
                textServiceScreen: textServiceScreen,
               latinTextServiceScreen: latinTextServiceScreen,
              ),

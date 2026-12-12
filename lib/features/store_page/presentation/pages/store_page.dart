@@ -1,7 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sun_web_system/features/service_settings/presentation/bloc/cubit/service_settings_cubit/service_settings_cubit.dart';
 import 'package:sun_web_system/features/service_settings/presentation/bloc/cubit/service_settings_cubit/service_settings_state.dart';
+import 'package:sun_web_system/features/service_settings/presentation/bloc/service_visibility_cubit.dart';
 import 'package:sun_web_system/features/store_page/presentation/bloc/branch_cubit/branch_cubit.dart';
 import 'package:sun_web_system/features/store_page/presentation/bloc/branch_cubit/branch_state.dart';
 import 'package:sun_web_system/features/store_page/presentation/bloc/facility_cubit/facility_tab_cubit/facility_tab_cubit.dart';
@@ -33,11 +36,15 @@ class _StorePageState extends State<StorePage> {
 
   final BranchCubit _branchCubit = getIt<BranchCubit>();
   final AppCubit _appCubit = getIt<AppCubit>();
+  final ServiceVisibilityCubit _serviceVisibility =
+      getIt<ServiceVisibilityCubit>();
   final UpdateWorkTimeCubit _workTimeCubit = UpdateWorkTimeCubit();
+  late int _pagesBranchId;
 
   @override
   void initState() {
     super.initState();
+    _pagesBranchId = _branchCubit.selectedBranchId;
 
     getPages(
       context,
@@ -45,6 +52,7 @@ class _StorePageState extends State<StorePage> {
     );
 
     getIt<ServiceSettingsCubit>().getMainServices();
+    _loadServiceVisibility();
 
     final dashboardPage = appPages.firstWhere(
       (e) => e.number == PagesOfAllApp.dashboardPageNumber,
@@ -64,6 +72,12 @@ class _StorePageState extends State<StorePage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _checkBookingSetup();
     });
+  }
+
+  void _loadServiceVisibility() {
+    _serviceVisibility.loadCatalog(
+      getIt<ServiceSettingsCubit>().allServices,
+    );
   }
 
   Future<void> _checkBookingSetup() async {
@@ -139,16 +153,19 @@ class _StorePageState extends State<StorePage> {
                 context,
                 _branchCubit.selectedBranchId,
               );
+              _loadServiceVisibility();
             }
           },
         ),
         BlocListener<BranchCubit, BranchState>(
           bloc: _branchCubit,
           listener: (context, state) {
-            if (state is BranchSelected) {
+            final branchId = _branchCubit.selectedBranchId;
+            if (_pagesBranchId != branchId) {
+              _pagesBranchId = branchId;
               getPages(
                 context,
-                state.branchId,
+                branchId,
               );
 
               _appCubit.changeSelectedPageIndex();
@@ -173,9 +190,9 @@ class _StorePageState extends State<StorePage> {
             key: _scaffoldKeyDrawer,
             backgroundColor: AppColors.whiteGreyColor,
             drawer: isMobile
-                ? const Drawer(
-                    width: 256,
-                    child: PagesSelectionBar(),
+                ? Drawer(
+                    width: math.min(PagesSelectionBar.width, size.width * .9),
+                    child: const PagesSelectionBar(),
                   )
                 : null,
             body: Row(
@@ -206,7 +223,10 @@ class _StorePageState extends State<StorePage> {
                         builder: (context, state) {
                           return KeyedSubtree(
                             key: ValueKey(
-                              'selected_screen_${_branchCubit.selectedBranchId}',
+                              _appCubit.selectedPageIndex ==
+                                      PagesOfAllApp.permissionsGroupPageNumber
+                                  ? 'selected_screen_account'
+                                  : 'selected_screen_${_branchCubit.selectedBranchId}',
                             ),
                             child: const SelectedScreenWidget(),
                           );

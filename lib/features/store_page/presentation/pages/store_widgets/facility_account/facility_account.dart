@@ -58,9 +58,12 @@ class _FacilityAccountContent extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const TabsWidget(),
-                      facilityTabs[
-                              context.read<FacilityTabCubit>().selectedIndex]
-                          .content,
+                      Material(
+                        type: MaterialType.transparency,
+                        child: facilityTabs[
+                                context.read<FacilityTabCubit>().selectedIndex]
+                            .content,
+                      ),
                       // const SizedBox(height: 100),
                       // const FacilityDataContent()
                     ],

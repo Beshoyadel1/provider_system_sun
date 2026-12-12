@@ -130,7 +130,9 @@ class _BankAccountContentState extends State<BankAccountContent> {
           builder: (context, state) {
             final isLoading = state is AuthUpdateLoading;
 
-            return Row(
+            return Wrap(
+              spacing: 10,
+              runSpacing: 8,
               children: [
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
@@ -157,7 +159,6 @@ class _BankAccountContentState extends State<BankAccountContent> {
                     textColor: AppColors.whiteColor,
                   ),
                 ),
-                const SizedBox(width: 10),
                 if (isEditMode)
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(

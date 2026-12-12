@@ -276,6 +276,7 @@ void getPages(BuildContext context, int branchId) {
           latinName: service.latinName,
           imageUint8List: service.image,
           number: service.id ?? 0,
+          serviceId: service.id,
           children: [
             if (serviceId != 4)
               PageNodeModel(

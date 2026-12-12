@@ -34,6 +34,14 @@ class AppLanguageKeys {
 
   static const String waitForServices = 'waitForServices';
   static const String retryLoadingServices = 'retryLoadingServices';
+  static const String serviceVisibility = 'serviceVisibility';
+  static const String serviceVisibilityScope = 'serviceVisibilityScope';
+  static const String serviceVisibilityLocked = 'serviceVisibilityLocked';
+  static const String serviceVisibilityUnavailable =
+      'serviceVisibilityUnavailable';
+  static const String serviceVisibilitySaveFailed =
+      'serviceVisibilitySaveFailed';
+  static const String serviceVisibilityNoEnabled = 'serviceVisibilityNoEnabled';
   static const String selectAtLeastOneService = 'selectAtLeastOneService';
   static const String selectBrandAndModels = 'selectBrandAndModels';
   static const String waitForBranches = 'waitForBranches';

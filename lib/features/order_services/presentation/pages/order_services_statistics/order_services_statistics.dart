@@ -17,8 +17,6 @@ class OrderServicesStatistics extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Size size = MediaQuery.of(context).size;
-    bool isMobile = size.width <= ValuesOfAllApp.mobileWidth + 200;
     final petrol = serviceId == MainCategoryConstants.petrolMainID;
     return BlocProvider(
       create: (_) => InternalOrdersCubit()
@@ -29,59 +27,64 @@ class OrderServicesStatistics extends StatelessWidget {
       child: Scaffold(
         backgroundColor: AppColors.scaffoldColor,
         body: SafeArea(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                flex: 2,
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: SingleChildScrollView(
-                    child: Column(
-                      spacing: 14,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (petrol && isMobile)
-                          PetrolSalesPanel(branchId: branchId),
-                        ListDataOrderServicesStatistics(
-                          serviceId: serviceId,
-                          branchId: branchId,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              if (!isMobile && petrol)
+          child: LayoutBuilder(builder: (context, constraints) {
+            final isMobile =
+                constraints.maxWidth <= ValuesOfAllApp.mobileWidth + 200;
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
                 Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(20),
-                    child: PetrolSalesPanel(branchId: branchId),
-                  ),
-                )
-              else if (!isMobile)
-                const Expanded(
-                  flex: 1,
+                  flex: 2,
                   child: Padding(
-                    padding: EdgeInsets.all(10.0),
+                    padding: const EdgeInsets.all(20),
                     child: SingleChildScrollView(
-                      child: SizedBox(
-                        width: 500,
-                        child: Column(
-                          spacing: 20,
-                          children: [
-                            ContainerProfitsFromMinistryOfOrderServicesStatistics(),
-                            ContainerOrderServicesStatistics(),
-                            ContainerRateOrderServicesStatistics(),
-                          ],
-                        ),
+                      child: Column(
+                        spacing: 14,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (petrol && isMobile)
+                            PetrolSalesPanel(branchId: branchId),
+                          ListDataOrderServicesStatistics(
+                            serviceId: serviceId,
+                            branchId: branchId,
+                            showInlineSummary: !petrol && isMobile,
+                          ),
+                        ],
                       ),
                     ),
                   ),
                 ),
-            ],
-          ),
+                if (!isMobile && petrol)
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.all(20),
+                      child: PetrolSalesPanel(branchId: branchId),
+                    ),
+                  )
+                else if (!isMobile)
+                  const Expanded(
+                    flex: 1,
+                    child: Padding(
+                      padding: EdgeInsets.all(10.0),
+                      child: SingleChildScrollView(
+                        child: SizedBox(
+                          width: 500,
+                          child: Column(
+                            spacing: 20,
+                            children: [
+                              ContainerProfitsFromMinistryOfOrderServicesStatistics(),
+                              ContainerOrderServicesStatistics(),
+                              ContainerRateOrderServicesStatistics(),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          }),
         ),
       ),
     );

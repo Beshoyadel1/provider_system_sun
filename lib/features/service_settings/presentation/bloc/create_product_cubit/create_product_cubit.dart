@@ -1,5 +1,6 @@
 import 'package:sun_web_system/core/language/language_constant.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../service_visibility_cubit.dart';
 import 'package:sun_web_system/core/theming/auth_local_storage.dart';
 import 'package:sun_web_system/features/service_settings/data/repository/products_repository.dart';
 import 'package:sun_web_system/features/service_settings/data/request/create_product_request/create_product_request.dart';
@@ -50,6 +51,7 @@ class CreateProductCubit extends Cubit<CreateProductState> {
       } else {
         savedId = await writer.createProduct(body);
       }
+      ServiceVisibilityCubit.assignmentsChanged();
       if (!isClosed) emit(CreateProductSuccess(productId: savedId));
     } catch (error) {
       if (!isClosed) emit(CreateProductError(error.toString()));

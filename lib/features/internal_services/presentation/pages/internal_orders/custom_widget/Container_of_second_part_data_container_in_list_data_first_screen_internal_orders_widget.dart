@@ -43,10 +43,6 @@ class ContainerOfSecondPartDataContainerInListDataFirstScreenInternalOrdersWidge
 
   @override
   Widget build(BuildContext context) {
-    Size size = MediaQuery.of(context).size;
-    bool isMobile = size.width <= ValuesOfAllApp.mobileWidth;
-    bool isTabletCustom =
-        size.width > ValuesOfAllApp.mobileWidth && size.width <= 1330;
     return Container(
       padding: const EdgeInsetsGeometry.all(10),
       decoration: BoxDecoration(
@@ -61,57 +57,60 @@ class ContainerOfSecondPartDataContainerInListDataFirstScreenInternalOrdersWidge
           ),
         ],
       ),
-      child: isMobile
-          ? MobileSecondPartDataContainerInListDataFirstScreenInternalOrders(
-              imagePathPart1: imagePathPart1,
-              titlePart1: titlePart1!,
-              subTitlePart1: subTitlePart1!,
-              imagePathPart2: imagePathPart2!,
-              textCarPart2: textCarPart2!,
-              titlePart2: titlePart2!,
-              imagePathPart3: imagePathPart3,
-              titlePart3: titlePart3!,
-              subTitlePart3: subTitlePart3!,
-              status: status,
-              timePart5: timePart5!,
-              pricePart6: pricePart6!,
-              order: order,
-              serviceId: serviceId,
-        id: id ?? order.id?.toString() ?? "",
-            )
-          : isTabletCustom
-              ? CustomTabSecondPartDataContainerInListDataFirstScreenInternalOrders(
-                  imagePathPart1: imagePathPart1,
-                  titlePart1: titlePart1!,
-                  subTitlePart1: subTitlePart1!,
-                  imagePathPart2: imagePathPart2!,
-                  textCarPart2: textCarPart2!,
-                  titlePart2: titlePart2!,
-                  imagePathPart3: imagePathPart3,
-                  titlePart3: titlePart3!,
-                  subTitlePart3: subTitlePart3!,
-                  status: status,
-                  timePart5: timePart5!,
-                  pricePart6: pricePart6!,
-                  order: order,
-                  serviceId: serviceId,
-          id: id ?? order.id?.toString() ?? "")
-              : TabSecondPartDataContainerInListDataFirstScreenInternalOrders(
-                  imagePathPart1: imagePathPart1,
-                  titlePart1: titlePart1!,
-                  subTitlePart1: subTitlePart1!,
-                  imagePathPart2: imagePathPart2!,
-                  textCarPart2: textCarPart2!,
-                  titlePart2: titlePart2!,
-                  imagePathPart3: imagePathPart3,
-                  titlePart3: titlePart3!,
-                  subTitlePart3: subTitlePart3!,
-                  status: status,
-                  timePart5: timePart5!,
-                  pricePart6: pricePart6!,
-                  order: order,
-                  serviceId: serviceId,
-          id: id ?? order.id?.toString() ?? ""),
+      child: LayoutBuilder(builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        return width <= ValuesOfAllApp.mobileWidth
+            ? MobileSecondPartDataContainerInListDataFirstScreenInternalOrders(
+                imagePathPart1: imagePathPart1,
+                titlePart1: titlePart1!,
+                subTitlePart1: subTitlePart1!,
+                imagePathPart2: imagePathPart2!,
+                textCarPart2: textCarPart2!,
+                titlePart2: titlePart2!,
+                imagePathPart3: imagePathPart3,
+                titlePart3: titlePart3!,
+                subTitlePart3: subTitlePart3!,
+                status: status,
+                timePart5: timePart5!,
+                pricePart6: pricePart6!,
+                order: order,
+                serviceId: serviceId,
+                id: id ?? order.id?.toString() ?? "",
+              )
+            : width <= 1330
+                ? CustomTabSecondPartDataContainerInListDataFirstScreenInternalOrders(
+                    imagePathPart1: imagePathPart1,
+                    titlePart1: titlePart1!,
+                    subTitlePart1: subTitlePart1!,
+                    imagePathPart2: imagePathPart2!,
+                    textCarPart2: textCarPart2!,
+                    titlePart2: titlePart2!,
+                    imagePathPart3: imagePathPart3,
+                    titlePart3: titlePart3!,
+                    subTitlePart3: subTitlePart3!,
+                    status: status,
+                    timePart5: timePart5!,
+                    pricePart6: pricePart6!,
+                    order: order,
+                    serviceId: serviceId,
+                    id: id ?? order.id?.toString() ?? "")
+                : TabSecondPartDataContainerInListDataFirstScreenInternalOrders(
+                    imagePathPart1: imagePathPart1,
+                    titlePart1: titlePart1!,
+                    subTitlePart1: subTitlePart1!,
+                    imagePathPart2: imagePathPart2!,
+                    textCarPart2: textCarPart2!,
+                    titlePart2: titlePart2!,
+                    imagePathPart3: imagePathPart3,
+                    titlePart3: titlePart3!,
+                    subTitlePart3: subTitlePart3!,
+                    status: status,
+                    timePart5: timePart5!,
+                    pricePart6: pricePart6!,
+                    order: order,
+                    serviceId: serviceId,
+                    id: id ?? order.id?.toString() ?? "");
+      }),
     );
   }
 }

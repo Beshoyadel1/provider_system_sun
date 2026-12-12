@@ -1,5 +1,6 @@
 import 'package:sun_web_system/core/language/language_constant.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../service_visibility_cubit.dart';
 import 'package:sun_web_system/core/theming/auth_local_storage.dart';
 import 'package:sun_web_system/features/service_settings/data/datasource/create_service_package_datasource/create_service_package_repository.dart';
 import 'package:sun_web_system/features/service_settings/data/model/create_service_package_model/create_service_package_request.dart';
@@ -42,7 +43,8 @@ class ProviderPackagesCubit extends Cubit<ProviderPackagesState> {
     if (_providerIdLoader != null) return _providerIdLoader();
     final user = await AuthLocalStorage.getUser();
     final id = user?.userid;
-    if (id == null || id <= 0) throw StateError(AppLanguageKeys.providerNotFound);
+    if (id == null || id <= 0)
+      throw StateError(AppLanguageKeys.providerNotFound);
     return id;
   }
 
@@ -88,6 +90,7 @@ class ProviderPackagesCubit extends Cubit<ProviderPackagesState> {
         ),
       );
 
+      ServiceVisibilityCubit.assignmentsChanged();
       if (!isClosed) emit(ProviderPackagesDeleteSuccess()); // ✅
     } catch (e) {
       if (!isClosed) emit(ProviderPackagesError(e.toString()));
@@ -127,6 +130,7 @@ class ProviderPackagesCubit extends Cubit<ProviderPackagesState> {
         ),
       );
 
+      ServiceVisibilityCubit.assignmentsChanged();
       if (!isClosed) emit(ProviderPackagesCreateSuccess());
     } catch (e) {
       if (!isClosed) emit(ProviderPackagesError(e.toString()));
@@ -168,6 +172,7 @@ class ProviderPackagesCubit extends Cubit<ProviderPackagesState> {
         ),
       );
 
+      ServiceVisibilityCubit.assignmentsChanged();
       if (!isClosed) emit(ProviderPackagesUpdateSuccess()); // ✅
     } catch (e) {
       if (!isClosed) emit(ProviderPackagesError(e.toString()));

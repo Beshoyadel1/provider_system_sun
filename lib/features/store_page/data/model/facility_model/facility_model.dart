@@ -6,6 +6,7 @@ import 'package:sun_web_system/features/store_page/presentation/bloc/work_time_c
 import 'package:sun_web_system/features/store_page/presentation/pages/store_widgets/facility_account/tabs/bank_account_content.dart';
 import 'package:sun_web_system/features/store_page/presentation/pages/store_widgets/facility_account/tabs/branches_content.dart';
 import 'package:sun_web_system/features/store_page/presentation/pages/store_widgets/facility_account/tabs/facility_data_content.dart';
+import 'package:sun_web_system/features/store_page/presentation/pages/store_widgets/facility_account/tabs/service_visibility_content.dart';
 import 'package:sun_web_system/features/store_page/presentation/pages/store_widgets/facility_account/tabs/working_hours_content.dart';
 import '../../../../../../core/language/language_constant.dart';
 import '../../../../../../core/setup_git_it.dart';
@@ -36,6 +37,10 @@ final List<FacilityModel> facilityTabs = [
   FacilityModel(
       title: AppLanguageKeys.bankAccountKey,
       content: const BankAccountContent()),
+  FacilityModel(
+    title: AppLanguageKeys.serviceVisibility,
+    content: const ServiceVisibilityContent(),
+  ),
 ];
 final List<FacilityModel> facilityTabsCompleteData = [
   FacilityModel(

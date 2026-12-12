@@ -29,6 +29,7 @@ class ApiConfig {
   static const String expectedPetrolSpend = "ExpectedPetrolSpend";
   static const String provService = "ProvService";
   static const String providerServicePackage = "ProviderServicePackage";
+  static const String providerWorkingServices = "ProviderWorkingServices";
   static const String packages = "Packages";
   static const String serviceProvider = "ServiceProvider";
   static const String workTIme = "WorkTIme";
@@ -158,6 +159,10 @@ class ApiLink {
       "${ApiConfig.baseUrlApi}/${ApiConfig.carBrand}/GetCarBrands";
   static const String getServices =
       "${ApiConfig.baseUrlApi}/${ApiConfig.service}/GetServices";
+  static const String getProviderWorkingServices =
+      "${ApiConfig.baseUrlApi}/${ApiConfig.providerWorkingServices}/GetByProviderId";
+  static const String updateProviderWorkingServices =
+      "${ApiConfig.baseUrlApi}/${ApiConfig.providerWorkingServices}/Update";
   static const String updateCarBrand =
       "${ApiConfig.baseUrlApi}/${ApiConfig.carBrand}/UpdateCarBrand";
   static const String updateCarModel =

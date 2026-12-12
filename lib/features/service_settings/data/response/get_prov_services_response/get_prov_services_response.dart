@@ -12,10 +12,13 @@ class GetProvServicesResponse {
 
   factory GetProvServicesResponse.fromJson(Map<String, dynamic> json) {
     json = ApiJson.object(json);
+    final service = json['provService'];
+    final data = ApiJson.object(service is Map ? Map.of(service) : {});
+    if (parseServiceBranchIds(data['branchIds']).isEmpty) {
+      data['branchIds'] = json['branchIds'];
+    }
     return GetProvServicesResponse(
-      provService: json['provService'] != null
-          ? ProvService.fromJson(json['provService'] as Map<String, dynamic>)
-          : ProvService.fromJson({}),
+      provService: ProvService.fromJson(data),
       brands: (json['brands'] as List<dynamic>?)
               ?.map((e) => BrandItem.fromJson(e as Map<String, dynamic>))
               .toList() ??

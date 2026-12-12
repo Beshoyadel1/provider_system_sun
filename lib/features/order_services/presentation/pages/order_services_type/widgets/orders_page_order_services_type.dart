@@ -30,21 +30,31 @@ class OrdersPageMobileServicesStatistics extends StatelessWidget {
       child: CustomContainer(
           isSelected: false,
           onTap: () {},
-          typeWidget: Center(
-            child: Column(
-              spacing: 20,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                OrderFiltersHeader(branchId: branchId),
-                Expanded(
-                  child: FiltersTabsWidgetOrderServicesType(
-                      filterOptions: filterOrders,
-                      serviceId: serviceId,
-                      branchId: branchId),
-                ),
-                // Center(child: NumberIndicator())
-              ],
-            ),
+          typeWidget: LayoutBuilder(
+            builder: (context, constraints) {
+              final minHeight =
+                  230 + MediaQuery.textScalerOf(context).scale(90);
+              final short = constraints.maxHeight < minHeight;
+              final content = Column(
+                spacing: 20,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  OrderFiltersHeader(branchId: branchId),
+                  Expanded(
+                    child: FiltersTabsWidgetOrderServicesType(
+                        filterOptions: filterOrders,
+                        serviceId: serviceId,
+                        branchId: branchId),
+                  ),
+                ],
+              );
+              return short
+                  ? SingleChildScrollView(
+                      primary: false,
+                      child: SizedBox(height: minHeight, child: content),
+                    )
+                  : content;
+            },
           )),
     );
   }

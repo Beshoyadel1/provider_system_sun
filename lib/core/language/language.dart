@@ -49,6 +49,15 @@ class AppLocalizations {
 
       AppLanguageKeys.waitForServices: 'انتظر تحميل الخدمات',
       AppLanguageKeys.retryLoadingServices: 'أعد تحميل الخدمات',
+      AppLanguageKeys.serviceVisibility: 'تشغيل الخدمات',
+      AppLanguageKeys.serviceVisibilityScope:
+          'تسري هذه الإعدادات على كل فروع المنشأة وتؤثر على صلاحيات الموظفين.',
+      AppLanguageKeys.serviceVisibilityLocked: 'لا يمكن إيقاف قسم فيه خدمات نشطة للمنشأة.',
+      AppLanguageKeys.serviceVisibilityUnavailable:
+          'تعذر التحقق من الخدمات المضافة',
+      AppLanguageKeys.serviceVisibilitySaveFailed:
+          'تعذر حفظ إعدادات تشغيل الخدمات. حاول مرة أخرى.',
+      AppLanguageKeys.serviceVisibilityNoEnabled: 'لا توجد خدمات مفعّلة للمنشأة.',
       AppLanguageKeys.selectAtLeastOneService: 'اختر خدمة واحدة على الأقل',
       AppLanguageKeys.selectBrandAndModels: 'حدد الماركة والموديلات لكل سيارة',
       AppLanguageKeys.waitForBranches: 'انتظر تحميل الفروع',
@@ -1629,6 +1638,17 @@ class AppLocalizations {
 
       AppLanguageKeys.waitForServices: 'Wait for services to load',
       AppLanguageKeys.retryLoadingServices: 'Retry loading services',
+      AppLanguageKeys.serviceVisibility: 'Service availability',
+      AppLanguageKeys.serviceVisibilityScope:
+          'These settings apply to every branch and affect employee permissions.',
+      AppLanguageKeys.serviceVisibilityLocked:
+          'This category has active services and cannot be disabled.',
+      AppLanguageKeys.serviceVisibilityUnavailable:
+          'Unable to verify added services',
+      AppLanguageKeys.serviceVisibilitySaveFailed:
+          'Unable to save service availability. Try again.',
+      AppLanguageKeys.serviceVisibilityNoEnabled:
+          'No services are enabled for this provider.',
       AppLanguageKeys.selectAtLeastOneService: 'Select at least one service',
       AppLanguageKeys.selectBrandAndModels:
           'Select a brand and models for each car',

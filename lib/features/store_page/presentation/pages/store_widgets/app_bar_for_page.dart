@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:sun_web_system/core/language/language.dart';
 import 'package:sun_web_system/core/language/language_constant.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../features/notifications/presentation/pages/notification_bell/notification_bell.dart';
 import '../../../../../core/cubit/app_cubit/app_cubit.dart';
 import '../../../../../core/cubit/app_cubit/app_states.dart';
-import '../../../../../core/pages_widgets/button_widget.dart';
 import '../../../../../core/pages_widgets/general_widgets/change_language_button.dart';
 import '../../../../../core/setup_git_it.dart';
 import '../../../../../core/theming/colors.dart';
@@ -96,8 +96,7 @@ class _AppBarForPageState extends State<AppBarForPage> {
             current is DropDownState;
       },
       builder: (context, state) {
-        return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10),
+        return DecoratedBox(
           decoration: const BoxDecoration(
             color: AppColors.whiteColor,
             border: Border(
@@ -107,46 +106,90 @@ class _AppBarForPageState extends State<AppBarForPage> {
               ),
             ),
           ),
-          child: Row(
-            children: [
-              if (_appCubit.canGoBack)
-                BackButton(onPressed: widget.onBack ?? _appCubit.goBack),
-              ButtonWidget(
-                iconData: isMobile
-                    ? Icons.menu_outlined
-                    : _appCubit.isMenuOpen
-                        ? Icons.menu_outlined
-                        : Icons.menu_open,
-                iconColor: AppColors.darkColor,
-                buttonColor: Colors.transparent,
-                iconSize: 25,
-                borderRadius: 7,
-                onTap: () {
-                  if (isMobile) {
-                    widget.scaffoldKey.currentState?.openDrawer();
-                    return;
-                  }
+          child: SafeArea(
+            bottom: false,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final compact = constraints.maxWidth < 480;
+                final stacked = constraints.maxWidth < 240;
+                final controlWidth = compact ? 44.0 : 48.0;
+                final padding = compact ? 4.0 : 10.0;
+                final titleText =
+                    AppLocalizations.of(context).translate(_getPageTitle());
 
-                  _appCubit.toggleMenu();
-                },
-              ),
-              Expanded(
-                child: Container(
-                  height: 60,
-                  alignment: AlignmentDirectional.centerStart,
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: TextInAppWidget(
-                    text: _getPageTitle(),
-                    textSize: 20,
-                    textColor: AppColors.darkColor,
-                    fontWeightIndex: FontSelectionData.mediumFontFamily,
+                final navigation = [
+                  if (_appCubit.canGoBack)
+                    SizedBox.square(
+                      dimension: controlWidth,
+                      child: BackButton(
+                          onPressed: widget.onBack ?? _appCubit.goBack),
+                    ),
+                  SizedBox.square(
+                    dimension: controlWidth,
+                    child: IconButton(
+                      tooltip: MaterialLocalizations.of(context)
+                          .openAppDrawerTooltip,
+                      icon: Icon(isMobile || _appCubit.isMenuOpen
+                          ? Icons.menu_outlined
+                          : Icons.menu_open),
+                      color: AppColors.darkColor,
+                      onPressed: () {
+                        if (isMobile) {
+                          widget.scaffoldKey.currentState?.openDrawer();
+                        } else {
+                          _appCubit.toggleMenu();
+                        }
+                      },
+                    ),
                   ),
-                ),
-              ),
-              const NotificationBell(),
-              const SizedBox(width: 10),
-              const ChangeLanguageButton(),
-            ],
+                ];
+                const actions = [NotificationBell(), ChangeLanguageButton()];
+                final title = Padding(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: padding, vertical: 4),
+                  child: Tooltip(
+                    message: titleText,
+                    child: TextInAppWidget(
+                      text: titleText,
+                      textSize: compact ? 16 : 20,
+                      textColor: AppColors.darkColor,
+                      fontWeightIndex: FontSelectionData.mediumFontFamily,
+                      maxLines: 2,
+                      isEllipsisTextOverflow: true,
+                    ),
+                  ),
+                );
+
+                return Padding(
+                  padding: EdgeInsets.symmetric(horizontal: padding),
+                  child: stacked
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Wrap(
+                              alignment: WrapAlignment.spaceBetween,
+                              children: [
+                                Wrap(children: navigation),
+                                const Wrap(children: actions),
+                              ],
+                            ),
+                            title,
+                          ],
+                        )
+                      : ConstrainedBox(
+                          constraints:
+                              BoxConstraints(minHeight: compact ? 52 : 60),
+                          child: Row(
+                            children: [
+                              ...navigation,
+                              Expanded(child: title),
+                              ...actions,
+                            ],
+                          ),
+                        ),
+                );
+              },
+            ),
           ),
         );
       },

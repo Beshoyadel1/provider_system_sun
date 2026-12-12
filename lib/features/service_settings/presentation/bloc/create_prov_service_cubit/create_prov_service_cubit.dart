@@ -11,6 +11,7 @@ import 'package:sun_web_system/features/service_settings/data/response/get_prov_
 import 'package:sun_web_system/core/language/language_constant.dart';
 import 'package:sun_web_system/features/service_settings/presentation/validation/service_price_validation.dart';
 import 'create_prov_service_state.dart';
+import '../service_visibility_cubit.dart';
 
 class CreateProvServiceCubit extends Cubit<CreateProvServiceState> {
   CreateProvServiceCubit({Future<int> Function()? providerIdLoader})
@@ -201,6 +202,7 @@ class CreateProvServiceCubit extends Cubit<CreateProvServiceState> {
 
       final createdResponse =
           await _repository.createProvService(request: updatedRequest);
+      ServiceVisibilityCubit.assignmentsChanged();
 
       if (isClosed) return;
 

@@ -33,8 +33,13 @@ class _SelectedScreenWidgetState extends State<SelectedScreenWidget> {
             width: double.infinity,
             padding: const EdgeInsetsDirectional.all(5),
             color: Colors.grey.withValues(alpha: 0.1),
-            child: draft?.page ??
-                findPageByNumber(_appCubit.selectedPageIndex, appPages)?.page,
+            child: SafeArea(
+              top: false,
+              child: draft?.page ??
+                  findPageByNumber(_appCubit.selectedPageIndex, appPages)
+                      ?.page ??
+                  const SizedBox.shrink(),
+            ),
           ),
         );
       },

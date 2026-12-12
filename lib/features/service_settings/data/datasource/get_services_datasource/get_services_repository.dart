@@ -12,9 +12,10 @@ Future<List<ServiceSettingModel>> getServicesFunction() async {
 
     final List data = response.data['data'] ?? [];
 
-    return data
+    final services = data
         .map((e) => ServiceSettingModel.fromJson(e as Map<String, dynamic>))
         .toList();
+    return withFuelCategory(services);
   } catch (e) {
     throw Exception(
       e is DioException
@@ -22,4 +23,20 @@ Future<List<ServiceSettingModel>> getServicesFunction() async {
           : e.toString(),
     );
   }
+}
+
+List<ServiceSettingModel> withFuelCategory(List<ServiceSettingModel> services) {
+  if (services
+      .any((service) => service.id == MainCategoryConstants.petrolMainID)) {
+    return services;
+  }
+  return [
+    ...services,
+    ServiceSettingModel(
+      id: MainCategoryConstants.petrolMainID,
+      parentId: 0,
+      name: 'الوقود',
+      latinName: 'Fuel',
+    ),
+  ];
 }

@@ -1,6 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:sun_web_system/core/language/language.dart';
+import 'package:sun_web_system/core/language/language_constant.dart';
 import '../../../../../../core/theming/colors.dart';
 import '../../../../../../core/theming/fonts.dart';
 import '../../../../../../core/theming/text_styles.dart';
@@ -19,8 +23,7 @@ class NotificationBell extends StatefulWidget {
 }
 
 class _NotificationBellState extends State<NotificationBell> {
-  final LayerLink _layerLink = LayerLink();
-  OverlayEntry? _overlayEntry;
+  final OverlayPortalController _overlay = OverlayPortalController();
 
   @override
   void initState() {
@@ -32,109 +35,91 @@ class _NotificationBellState extends State<NotificationBell> {
     });
   }
 
-  @override
-  void dispose() {
-    _closeOverlay();
-    super.dispose();
-  }
-
   void _closeOverlay() {
-    if (_overlayEntry != null) {
-      _overlayEntry!.remove();
-      _overlayEntry = null;
-      if (mounted) {
-        context.read<NotificationCubit>().makeNotificationViewed();
-      }
-    }
+    _overlay.hide();
+    context.read<NotificationCubit>().makeNotificationViewed();
   }
 
   void _toggleOverlay() {
-    if (_overlayEntry != null) {
+    if (_overlay.isShowing) {
       _closeOverlay();
     } else {
-      _overlayEntry = _createOverlayEntry();
-      Overlay.of(context).insert(_overlayEntry!);
+      _overlay.show();
       context.read<NotificationCubit>().ensureLoaded();
     }
   }
 
-  OverlayEntry _createOverlayEntry() {
-    final RenderBox? renderBox = context.findRenderObject() as RenderBox?;
-    final Offset globalPos = renderBox != null && renderBox.hasSize
-        ? renderBox.localToGlobal(Offset.zero)
-        : Offset.zero;
-    final Size bellSize = renderBox != null && renderBox.hasSize
-        ? renderBox.size
-        : const Size(46, 46);
+  Widget _buildOverlay(BuildContext context, OverlayChildLayoutInfo info) {
+    final padding = MediaQuery.paddingOf(context);
+    final screen = info.overlaySize;
+    final bell = MatrixUtils.transformRect(
+      info.childPaintTransform,
+      Offset.zero & info.childSize,
+    );
+    final minLeft = padding.left + 8;
+    final right = screen.width - padding.right - 8;
+    final width = math.min(360.0, math.max(0.0, right - minLeft));
+    final desiredLeft =
+        bell.center.dx < screen.width / 2 ? bell.left : bell.right - width;
+    final left =
+        desiredLeft.clamp(minLeft, math.max(minLeft, right - width)).toDouble();
+    final top = bell.bottom + 8;
+    final height = math.max(0.0, screen.height - padding.bottom - top - 8);
 
-    final mediaQuery = MediaQuery.of(context);
-    final double screenWidth = mediaQuery.size.width;
-    final bool isRtl = Localizations.localeOf(context).languageCode == 'ar';
-
-    final bool isOnLeftHalf = renderBox != null && renderBox.hasSize
-        ? (globalPos.dx + bellSize.width / 2) < (screenWidth / 2)
-        : isRtl;
-
-    final double dropdownWidth = (screenWidth - 32).clamp(280.0, 360.0);
-
-    return OverlayEntry(
-      builder: (overlayContext) => Stack(
-        children: [
-          Positioned.fill(
-            child: GestureDetector(
-              behavior: HitTestBehavior.translucent,
-              onTap: _closeOverlay,
-            ),
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: GestureDetector(
+            behavior: HitTestBehavior.translucent,
+            onTap: _closeOverlay,
           ),
-          CompositedTransformFollower(
-            link: _layerLink,
-            showWhenUnlinked: false,
-            targetAnchor:
-                isOnLeftHalf ? Alignment.bottomLeft : Alignment.bottomRight,
-            followerAnchor:
-                isOnLeftHalf ? Alignment.topLeft : Alignment.topRight,
-            offset: Offset(isOnLeftHalf ? -6 : 6, 8),
-            child: Align(
-              alignment: isOnLeftHalf ? Alignment.topLeft : Alignment.topRight,
-              child: SizedBox(
-                width: dropdownWidth,
-                child: Material(
-                  elevation: 10,
-                  borderRadius: BorderRadius.circular(16),
+        ),
+        Positioned(
+          left: left,
+          top: top,
+          width: width,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: math.min(390.0, height)),
+            child: Material(
+              elevation: 10,
+              borderRadius: BorderRadius.circular(16),
+              clipBehavior: Clip.antiAlias,
+              color: AppColors.whiteColor,
+              child: Container(
+                decoration: BoxDecoration(
                   color: AppColors.whiteColor,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: AppColors.whiteColor,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                        color: AppColors.greyColor.withValues(alpha: 0.2),
-                        width: 1,
-                      ),
-                    ),
-                    child: _NotificationDropdownContent(
-                      onClose: _closeOverlay,
-                      notificationCubit: context.read<NotificationCubit>(),
-                    ),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: AppColors.greyColor.withValues(alpha: 0.2),
+                    width: 1,
+                  ),
+                ),
+                child: SingleChildScrollView(
+                  child: _NotificationDropdownContent(
+                    onClose: _closeOverlay,
+                    notificationCubit: context.read<NotificationCubit>(),
                   ),
                 ),
               ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    return CompositedTransformTarget(
-      link: _layerLink,
-      child: InkWell(
-        onTap: _toggleOverlay,
-        borderRadius: BorderRadius.circular(20),
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Stack(
+    return OverlayPortal.overlayChildLayoutBuilder(
+      controller: _overlay,
+      overlayChildBuilder: _buildOverlay,
+      child: SizedBox.square(
+        dimension: 44,
+        child: IconButton(
+          onPressed: _toggleOverlay,
+          tooltip: AppLocalizations.of(context)
+              .translate(AppLanguageKeys.notifications),
+          icon: Stack(
             clipBehavior: Clip.none,
             children: [
               const Icon(
@@ -227,84 +212,78 @@ class _NotificationDropdownContent extends StatelessWidget {
           ),
         ),
         const Divider(height: 1, thickness: 1),
-        Flexible(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxHeight: 320),
-            child: BlocBuilder<NotificationCubit, NotificationState>(
-              bloc: notificationCubit,
-              builder: (context, state) {
-                if (state is NotificationLoading &&
-                    notificationCubit.notifications.isEmpty) {
-                  return const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 24.0),
-                    child: Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.mainColor,
-                        strokeWidth: 2.5,
-                      ),
-                    ),
-                  );
-                }
+        BlocBuilder<NotificationCubit, NotificationState>(
+          bloc: notificationCubit,
+          builder: (context, state) {
+            if (state is NotificationLoading &&
+                notificationCubit.notifications.isEmpty) {
+              return const Padding(
+                padding: EdgeInsets.symmetric(vertical: 24.0),
+                child: Center(
+                  child: CircularProgressIndicator(
+                    color: AppColors.mainColor,
+                    strokeWidth: 2.5,
+                  ),
+                ),
+              );
+            }
 
-                if (state is NotificationError &&
-                    notificationCubit.notifications.isEmpty) {
-                  return Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: TextInAppWidget(
-                      text: state.message,
+            if (state is NotificationError &&
+                notificationCubit.notifications.isEmpty) {
+              return Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: TextInAppWidget(
+                  text: state.message,
+                  textSize: 13,
+                  textColor: AppColors.errorRedColor,
+                ),
+              );
+            }
+
+            final displayList =
+                notificationCubit.notifications.take(5).toList();
+
+            if (displayList.isEmpty) {
+              return Padding(
+                padding: const EdgeInsets.all(24.0),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.notifications_none,
+                        size: 40, color: AppColors.greyColor),
+                    const SizedBox(height: 8),
+                    TextInAppWidget(
+                      text:
+                          isAr ? 'لا توجد إشعارات حالياً' : 'No notifications',
                       textSize: 13,
-                      textColor: AppColors.errorRedColor,
+                      textColor: AppColors.greyColor,
                     ),
-                  );
-                }
+                  ],
+                ),
+              );
+            }
 
-                final displayList =
-                    notificationCubit.notifications.take(5).toList();
-
-                if (displayList.isEmpty) {
-                  return Padding(
-                    padding: const EdgeInsets.all(24.0),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(Icons.notifications_none,
-                            size: 40, color: AppColors.greyColor),
-                        const SizedBox(height: 8),
-                        TextInAppWidget(
-                          text: isAr
-                              ? 'لا توجد إشعارات حالياً'
-                              : 'No notifications',
-                          textSize: 13,
-                          textColor: AppColors.greyColor,
-                        ),
-                      ],
-                    ),
-                  );
-                }
-
-                return ListView.separated(
-                  shrinkWrap: true,
-                  physics: const ClampingScrollPhysics(),
-                  itemCount: displayList.length,
-                  separatorBuilder: (context, index) =>
-                      const Divider(height: 1),
-                  itemBuilder: (context, index) {
-                    final item = displayList[index];
-                    return _DropdownItem(
-                      item: item,
-                      onTap: item.payload == null
-                          ? null
-                          : () {
-                              onClose();
-                              const NotificationNavigationService()
-                                  .openPayload(item.payload!);
-                            },
-                    );
-                  },
+            return ListView.separated(
+              shrinkWrap: true,
+              primary: false,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: displayList.length,
+              separatorBuilder: (context, index) => const Divider(height: 1),
+              itemBuilder: (context, index) {
+                final item = displayList[index];
+                return _DropdownItem(
+                  item: item,
+                  onTap: item.payload == null
+                      ? null
+                      : () {
+                          onClose();
+                          const NotificationNavigationService()
+                              .openPayload(item.payload!);
+                        },
                 );
               },
-            ),
-          ),
+            );
+          },
         ),
         const Divider(height: 1, thickness: 1),
         InkWell(
