@@ -1,95 +1,91 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import '../../../../../core/theming/assets.dart';
+
 import '../../../../../core/theming/colors.dart';
 
 class FlutterMapWidget extends StatelessWidget {
-  const FlutterMapWidget(
-      {super.key, required this.centerLocation, required this.mapController});
+  static const _maximumZoom = 19.0;
+
+  const FlutterMapWidget({
+    super.key,
+    required this.centerLocation,
+    required this.selectedLocation,
+    required this.mapController,
+    required this.onSelectLocation,
+  });
 
   final LatLng centerLocation;
+  final LatLng? selectedLocation;
   final MapController mapController;
+  final ValueChanged<LatLng> onSelectLocation;
 
   @override
   Widget build(BuildContext context) {
+    final selection = selectedLocation;
     return FlutterMap(
       mapController: mapController,
       options: MapOptions(
         center: centerLocation,
-        zoom: 13.0,
+        zoom: 13,
+        minZoom: 3,
+        maxZoom: _maximumZoom,
+        onTap: (_, point) => onSelectLocation(point),
       ),
-      children: [
-        TileLayer(
-          urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-          userAgentPackageName: 'com.example.smat_admin',
-        ),
-        CircleLayer(
-          circles: [
-            CircleMarker(
-              point: centerLocation,
-              color: AppColors.lightOrangeColor.withAlpha(60),
-              borderStrokeWidth: 2,
-              borderColor: AppColors.orangeColor,
-              useRadiusInMeter: true,
-              radius: 1500,
-            ),
-          ],
-        ),
-        MarkerLayer(
-          markers: [
-            Marker(
-              builder: (context) =>
-                  Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: Colors.deepOrange.withOpacity(0.2),
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                      Container(
-                        width: 30,
-                        height: 30,
-                        decoration: BoxDecoration(
-                          color: Colors.deepOrange.withOpacity(0.3),
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                      Container(
-                        width: 18,
-                        height: 18,
-                        decoration: const BoxDecoration(
-                          color: AppColors.orangeColor,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                    ],
+      nonRotatedChildren: const [
+        Positioned(
+          left: 0,
+          right: 0,
+          top: 4,
+          child: IgnorePointer(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ColoredBox(
+                color: Colors.white,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                  child: Text(
+                    '© OpenStreetMap contributors',
+                    style: TextStyle(fontSize: 10, color: Colors.black87),
+                    textDirection: TextDirection.ltr,
                   ),
-              width: 60.0,
-              height: 60.0,
-              point: centerLocation,
-
-            ),
-            Marker(
-              builder: (context) =>
-                  Image.asset(
-                    AppImageKeys.carLocation,
-                    width: 32,
-                    height: 19,
-                  ),
-              width: 40.0,
-              height: 40.0,
-              point: LatLng(
-                centerLocation.latitude - 0.0064,
-                centerLocation.longitude,
+                ),
               ),
             ),
-          ],
+          ),
         ),
+      ],
+      children: [
+        const ColoredBox(
+          color: Color(0xffebe9e4),
+          child: SizedBox.expand(),
+        ),
+        TileLayer(
+          urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+          userAgentPackageName: 'sun_web_system',
+          // The standard style includes house numbers from tile zoom 17.
+          maxNativeZoom: 16,
+          maxZoom: _maximumZoom,
+        ),
+        if (selection != null)
+          IgnorePointer(
+            child: MarkerLayer(
+              markers: [
+                Marker(
+                  point: selection,
+                  width: 36,
+                  height: 36,
+                  anchorPos: AnchorPos.exactly(Anchor(18, 33)),
+                  builder: (_) => const Icon(
+                    Icons.location_on,
+                    size: 36,
+                    color: AppColors.orangeColor,
+                    shadows: [Shadow(color: Colors.black54, blurRadius: 5)],
+                  ),
+                ),
+              ],
+            ),
+          ),
       ],
     );
   }

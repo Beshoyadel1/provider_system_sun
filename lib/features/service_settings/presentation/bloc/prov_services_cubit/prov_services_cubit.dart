@@ -60,7 +60,8 @@ class ProvServicesCubit extends Cubit<ProvServicesState> {
 
     final user = await AuthLocalStorage.getUser();
     final id = user?.userid;
-    if (id == null || id <= 0) throw StateError(AppLanguageKeys.providerNotFound);
+    if (id == null || id <= 0)
+      throw StateError(AppLanguageKeys.providerNotFound);
     return id;
   }
 

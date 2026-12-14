@@ -125,6 +125,7 @@ class EmployeePermissionsModel {
   final bool? spareparts;
   final bool? servicepackage;
   final bool? petrol;
+  final bool? cancelPetrolFill;
 
   const EmployeePermissionsModel({
     this.employeeid,
@@ -136,6 +137,7 @@ class EmployeePermissionsModel {
     this.spareparts,
     this.servicepackage,
     this.petrol,
+    this.cancelPetrolFill,
   });
 
   // =========================================================
@@ -228,6 +230,7 @@ class EmployeePermissionsModel {
       petrol: _toBool(
         json["petrol"],
       ),
+      cancelPetrolFill: _toBool(json["cancelpetrolfill"]),
     );
   }
 
@@ -264,6 +267,7 @@ class EmployeePermissionsModel {
 
       if (petrol != null)
         "petrol": petrol,
+      if (cancelPetrolFill != null) "cancelpetrolfill": cancelPetrolFill,
     };
   }
 
@@ -281,6 +285,7 @@ class EmployeePermissionsModel {
     bool? spareparts,
     bool? servicepackage,
     bool? petrol,
+    bool? cancelPetrolFill,
   }) {
     return EmployeePermissionsModel(
       employeeid:
@@ -314,6 +319,7 @@ class EmployeePermissionsModel {
 
       petrol:
       petrol ?? this.petrol,
+      cancelPetrolFill: cancelPetrolFill ?? this.cancelPetrolFill,
     );
   }
 

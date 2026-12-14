@@ -70,15 +70,17 @@ class _WorkingHoursContentState extends State<WorkingHoursContent> {
           spacing: 16,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 12,
+              runSpacing: 8,
               children: [
-                const Expanded(
-                  child: TextInAppWidget(
-                    text: AppLanguageKeys.allWorkingHours,
-                    textSize: 18,
-                    fontWeightIndex: FontSelectionData.mediumFontFamily,
-                    textColor: AppColors.darkColor,
-                  ),
+                const TextInAppWidget(
+                  text: AppLanguageKeys.allWorkingHours,
+                  textSize: 18,
+                  fontWeightIndex: FontSelectionData.mediumFontFamily,
+                  textColor: AppColors.darkColor,
                 ),
                 ElevatedButton.icon(
                   style: ElevatedButton.styleFrom(
@@ -202,7 +204,9 @@ class _WorkingHoursContentState extends State<WorkingHoursContent> {
             textColor: AppColors.darkGreyColor,
           ),
           WorkingHoursWidget(enabled: !isLoading),
-          Row(
+          Wrap(
+            spacing: 10,
+            runSpacing: 8,
             children: [
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
@@ -226,7 +230,6 @@ class _WorkingHoursContentState extends State<WorkingHoursContent> {
                   textColor: AppColors.whiteColor,
                 ),
               ),
-              const SizedBox(width: 10),
               TextButton(
                 onPressed: isLoading
                     ? null

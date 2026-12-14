@@ -13,7 +13,7 @@ import '../../../../../../features/service_settings/presentation/pages/added_mai
 class DataContainerInListDataPetrolInServiceSettings extends StatelessWidget {
   final String textServiceScreen;
   final String? latinTextServiceScreen;
-  final Uint8List imageMemory;
+  final Uint8List? imageMemory;
 
   const DataContainerInListDataPetrolInServiceSettings(
       {super.key, required this.textServiceScreen, this.latinTextServiceScreen, required this.imageMemory});

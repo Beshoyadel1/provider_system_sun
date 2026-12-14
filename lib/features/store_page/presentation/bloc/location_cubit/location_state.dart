@@ -1,20 +1,27 @@
 import 'package:latlong2/latlong.dart';
 
-abstract class LocationState {}
+class LocationState {
+  const LocationState({
+    required this.center,
+    this.centerRevision = 0,
+    this.selectedLocation,
+    this.isSearching = false,
+    this.searchError,
+  });
 
-class LocationInitial extends LocationState {}
+  final LatLng center;
+  final int centerRevision;
+  final LatLng? selectedLocation;
+  final bool isSearching;
+  final String? searchError;
 
-class LocationLoading extends LocationState {}
-
-class LocationLoaded extends LocationState {
-  final LatLng latLng;
-  final String placeName;
-
-  LocationLoaded(this.latLng, this.placeName);
-}
-
-class LocationError extends LocationState {
-  final String message;
-
-  LocationError(this.message);
+  LocationState withSearch({bool isSearching = false, String? error}) {
+    return LocationState(
+      center: center,
+      centerRevision: centerRevision,
+      selectedLocation: selectedLocation,
+      isSearching: isSearching,
+      searchError: error,
+    );
+  }
 }

@@ -9,7 +9,7 @@ import '../../../../../../core/theming/colors.dart';
 class ListDataPetrolInServiceSettings extends StatelessWidget {
   final String textServiceScreen;
   final String? latinTextServiceScreen;
-  final Uint8List imageMemory;
+  final Uint8List? imageMemory;
   const ListDataPetrolInServiceSettings({super.key,required this.textServiceScreen, this.latinTextServiceScreen,required this.imageMemory});
 
   @override

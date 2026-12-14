@@ -3,8 +3,6 @@ import 'package:sun_web_system/features/service_settings/data/datasource/delete_
 import 'package:sun_web_system/features/service_settings/data/request/delete_product_request/delete_product_request.dart';
 part 'delete_product_state.dart';
 
-
-
 class DeleteProductCubit extends Cubit<DeleteProductState> {
   DeleteProductCubit() : super(DeleteProductInitial());
 

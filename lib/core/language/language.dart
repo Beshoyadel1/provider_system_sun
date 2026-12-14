@@ -49,6 +49,12 @@ class AppLocalizations {
 
       AppLanguageKeys.waitForServices: 'انتظر تحميل الخدمات',
       AppLanguageKeys.retryLoadingServices: 'أعد تحميل الخدمات',
+      AppLanguageKeys.serviceVisibility: 'تشغيل الخدمات',
+      AppLanguageKeys.serviceVisibilityScope:
+          'تسري هذه الإعدادات على كل فروع المنشأة وتؤثر على صلاحيات الموظفين.',
+      AppLanguageKeys.serviceVisibilitySaveFailed:
+          'تعذر حفظ إعدادات تشغيل الخدمات. حاول مرة أخرى.',
+      AppLanguageKeys.serviceVisibilityNoEnabled: 'لا توجد خدمات مفعّلة للمنشأة.',
       AppLanguageKeys.selectAtLeastOneService: 'اختر خدمة واحدة على الأقل',
       AppLanguageKeys.selectBrandAndModels: 'حدد الماركة والموديلات لكل سيارة',
       AppLanguageKeys.waitForBranches: 'انتظر تحميل الفروع',
@@ -272,6 +278,11 @@ class AppLocalizations {
       AppLanguageKeys.electricity: 'كهرباء',
       AppLanguageKeys.hybrid: 'هجين',
       AppLanguageKeys.searchTheMap: 'البحث في الخريطة',
+      AppLanguageKeys.mapSearchUnavailable:
+          'البحث في الخريطة غير متاح حاليًا. حاول مرة أخرى.',
+      AppLanguageKeys.currentLocationUnavailable: 'تعذّر تحديد موقعك الحالي.',
+      AppLanguageKeys.mapZoomIn: 'تكبير الخريطة',
+      AppLanguageKeys.mapZoomOut: 'تصغير الخريطة',
       AppLanguageKeys.branchNationalAddress: 'العنوان الوطني للفرع',
       AppLanguageKeys.pleaseSelectImage: 'يرجى اختيار صورة',
       AppLanguageKeys.editEmployee: 'تعديل موظف',
@@ -675,6 +686,11 @@ class AppLocalizations {
 
       //New Adds ///
       AppLanguageKeys.petroleum: 'البترول',
+      AppLanguageKeys.petrolShifts: 'الورديات والتسوية',
+      AppLanguageKeys.petrolPermissionNeedsBranch:
+          'اختر فرعًا للموظف لتفعيل صلاحية البترول',
+      AppLanguageKeys.cancelPetrolFill: 'إلغاء تعبئة الوقود خلال ٥ دقائق',
+      AppLanguageKeys.companyPostpaid: 'آجل شركة',
       AppLanguageKeys.languageKey: 'عربي',
       AppLanguageKeys.dashBoardPageKey: 'الرئيسية',
       AppLanguageKeys.securityPageKey: 'الحمايه',
@@ -730,7 +746,7 @@ class AppLocalizations {
       AppLanguageKeys.branchAddressKey: 'عنوان الفرع',
       AppLanguageKeys.addressDetailsKey: 'تفاصيل العنوان',
       AppLanguageKeys.confirmBranchLocationKey:
-          'تأكيد موقع الجغرافي الخاص بالفرع',
+          'اضغط على الخريطة لتحديد موقع الفرع',
       AppLanguageKeys.saveKey: 'حفظ',
       AppLanguageKeys.selectCarModelKey: 'أختر موديل سيارتك',
       AppLanguageKeys.searchCarModelKey: 'يمكنك البحث لاختيار موديل السيارة',
@@ -1619,6 +1635,13 @@ class AppLocalizations {
 
       AppLanguageKeys.waitForServices: 'Wait for services to load',
       AppLanguageKeys.retryLoadingServices: 'Retry loading services',
+      AppLanguageKeys.serviceVisibility: 'Service availability',
+      AppLanguageKeys.serviceVisibilityScope:
+          'These settings apply to every branch and affect employee permissions.',
+      AppLanguageKeys.serviceVisibilitySaveFailed:
+          'Unable to save service availability. Try again.',
+      AppLanguageKeys.serviceVisibilityNoEnabled:
+          'No services are enabled for this provider.',
       AppLanguageKeys.selectAtLeastOneService: 'Select at least one service',
       AppLanguageKeys.selectBrandAndModels:
           'Select a brand and models for each car',
@@ -1849,6 +1872,12 @@ class AppLocalizations {
       AppLanguageKeys.electricity: 'Electricity',
       AppLanguageKeys.hybrid: 'Hybrid',
       AppLanguageKeys.searchTheMap: 'Search the Map',
+      AppLanguageKeys.mapSearchUnavailable:
+          'Map search is currently unavailable. Try again.',
+      AppLanguageKeys.currentLocationUnavailable:
+          'Your current location could not be determined.',
+      AppLanguageKeys.mapZoomIn: 'Zoom in',
+      AppLanguageKeys.mapZoomOut: 'Zoom out',
       AppLanguageKeys.branchNationalAddress: 'Branch National Address',
       AppLanguageKeys.pleaseSelectImage: 'Please select an image',
       AppLanguageKeys.editEmployee: 'Edit Employee',
@@ -2261,6 +2290,11 @@ class AppLocalizations {
       //End//
       //New Adds///
       AppLanguageKeys.petroleum: 'Petroleum',
+      AppLanguageKeys.petrolShifts: 'Shifts and settlement',
+      AppLanguageKeys.petrolPermissionNeedsBranch:
+          'Select an employee branch to enable the fuel permission',
+      AppLanguageKeys.cancelPetrolFill: 'Cancel fuel fills within 5 minutes',
+      AppLanguageKeys.companyPostpaid: 'Company postpaid',
       AppLanguageKeys.languageKey: 'English',
       AppLanguageKeys.dashBoardPageKey: 'Dashboard',
       AppLanguageKeys.securityPageKey: 'Security',
@@ -2315,7 +2349,7 @@ class AppLocalizations {
       AppLanguageKeys.branchAddressKey: 'Branch address',
       AppLanguageKeys.addressDetailsKey: 'Address details',
       AppLanguageKeys.confirmBranchLocationKey:
-          'Confirm branch geographic location',
+          'Tap the map to select the branch location',
       AppLanguageKeys.saveKey: 'Save',
       AppLanguageKeys.selectCarModelKey: 'Select your car api_functions',
       AppLanguageKeys.searchCarModelKey:

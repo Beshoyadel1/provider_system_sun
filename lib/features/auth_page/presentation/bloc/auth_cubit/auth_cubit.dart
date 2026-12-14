@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sun_web_system/features/service_settings/presentation/bloc/service_visibility_cubit.dart';
 import 'package:sun_web_system/core/api/dio_function/api_constants.dart';
 import 'package:sun_web_system/core/services/fcm_service.dart';
 import 'package:sun_web_system/core/theming/auth_local_storage.dart';
@@ -157,6 +158,9 @@ class AuthCubit extends Cubit<AuthState> {
     }
     if (getIt.isRegistered<BranchCubit>()) {
       getIt<BranchCubit>().reset();
+    }
+    if (getIt.isRegistered<ServiceVisibilityCubit>()) {
+      getIt<ServiceVisibilityCubit>().reset();
     }
     if (!_isCurrentSession(revision)) return;
 

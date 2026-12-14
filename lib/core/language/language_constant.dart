@@ -34,6 +34,11 @@ class AppLanguageKeys {
 
   static const String waitForServices = 'waitForServices';
   static const String retryLoadingServices = 'retryLoadingServices';
+  static const String serviceVisibility = 'serviceVisibility';
+  static const String serviceVisibilityScope = 'serviceVisibilityScope';
+  static const String serviceVisibilitySaveFailed =
+      'serviceVisibilitySaveFailed';
+  static const String serviceVisibilityNoEnabled = 'serviceVisibilityNoEnabled';
   static const String selectAtLeastOneService = 'selectAtLeastOneService';
   static const String selectBrandAndModels = 'selectBrandAndModels';
   static const String waitForBranches = 'waitForBranches';
@@ -256,6 +261,10 @@ class AppLanguageKeys {
   static const String electricity = 'electricity';
   static const String hybrid = 'hybrid';
   static const String searchTheMap = 'searchTheMap';
+  static const String mapSearchUnavailable = 'mapSearchUnavailable';
+  static const String currentLocationUnavailable = 'currentLocationUnavailable';
+  static const String mapZoomIn = 'mapZoomIn';
+  static const String mapZoomOut = 'mapZoomOut';
   static const String branchNationalAddress = 'branchNationalAddress';
   static const String pleaseSelectImage = 'pleaseSelectImage';
   static const String editEmployee = 'editEmployee';
@@ -637,6 +646,10 @@ class AppLanguageKeys {
   //End//
   //New Adds///
   static const String petroleum = 'petroleum';
+  static const String petrolShifts = 'petrolShifts';
+  static const String petrolPermissionNeedsBranch = 'petrolPermissionNeedsBranch';
+  static const String cancelPetrolFill = 'cancelPetrolFill';
+  static const String companyPostpaid = 'companyPostpaid';
   static const String languageKey = 'Language';
   static const String dashBoardPageKey = PagesOfAllApp.dashboardPage;
   static const String securityPageKey = PagesOfAllApp.securityPage;

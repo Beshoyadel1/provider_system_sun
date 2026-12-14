@@ -1,6 +1,7 @@
 import 'package:sun_web_system/core/language/localized_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sun_web_system/features/petroleum_service/presentation/pages/petrol_order_row.dart';
 import '../../../../../../../../../core/api/dio_function/api_constants.dart';
 import '../../../../../../../../../core/language/language_constant.dart';
 import '../../../../../../../../../core/theming/assets.dart';
@@ -53,9 +54,7 @@ class _SecondPartDataContainerInListDataFirstScreenOrderServicesStatisticsState 
         child: BlocListener<OrderStatusCubit, OrderStatusState>(
           listener: (context, state) {
             if (state is OrderStatusSuccess) {
-              context.read<GetProviderInternalOrderCubit>().loadInternalOrders(
-                serviceId: MainCategoryConstants.mobileServicesAndTransportationID,
-              );
+              context.read<GetProviderInternalOrderCubit>().reload();
             }
           },
           child: BlocBuilder<GetProviderInternalOrderCubit,
@@ -67,6 +66,7 @@ class _SecondPartDataContainerInListDataFirstScreenOrderServicesStatisticsState 
 
               if (state is GetProviderInternalOrderSuccess) {
                 final orders = state.orders;
+                final petrol = widget.serviceId == MainCategoryConstants.petrolMainID;
                 if (state.orders.isEmpty) {
                   return const Center(
                     child:  TextInAppWidget(
@@ -79,10 +79,11 @@ class _SecondPartDataContainerInListDataFirstScreenOrderServicesStatisticsState 
                 return ListView.separated(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  itemCount: orders.length,
+                  itemCount: petrol ? orders.take(6).length : orders.length,
                   separatorBuilder: (_, __) => const SizedBox(height: 5),
                   itemBuilder: (context, index) {
                     final order = orders[index];
+                    if (petrol) return PetrolOrderRow(order: order);
 
                     final service = order.displayService;
 

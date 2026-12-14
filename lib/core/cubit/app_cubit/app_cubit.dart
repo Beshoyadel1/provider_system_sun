@@ -77,6 +77,16 @@ class AppCubit extends Cubit<AppStates> {
     return true;
   }
 
+  void hideServicePages(Set<int> pageNumbers) {
+    _pageHistory.removeWhere((selection) => pageNumbers.contains(selection.$1));
+    if (!pageNumbers.contains(selectedPageIndex)) return;
+    selectedPageIndex = PagesOfAllApp.dashboardPageNumber;
+    selectedPageFromOpenedPagesIndex = -1;
+    _lastSelection = (selectedPageIndex, -1);
+    data.clear();
+    emit(ChangeSelectedPageIndexState());
+  }
+
   int? _pendingFacilityAccountTabIndex;
 
   void changeSelectedPageIndex() {

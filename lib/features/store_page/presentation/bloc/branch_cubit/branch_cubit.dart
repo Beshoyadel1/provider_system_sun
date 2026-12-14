@@ -30,7 +30,8 @@ class BranchCubit extends Cubit<BranchState> {
   Future<void> _initUser() async {
     final session = _session;
     final user = await AuthLocalStorage.getUser();
-    if (isClosed || session != _session) throw StateError(AppLanguageKeys.accountChanged);
+    if (isClosed || session != _session)
+      throw StateError(AppLanguageKeys.accountChanged);
     final userId = user?.userid;
     if (userId == null) {
       throw Exception(AppLanguageKeys.userNotFound);
@@ -166,25 +167,13 @@ class BranchCubit extends Cubit<BranchState> {
 
       final body = request.toJson(myUserId!);
 
-      final response = await addBranchFunction(
-        body: body,
-      );
-
-      final responseData = response.data;
-
-      final bool success = responseData["success"] ?? false;
-
-      if (!success) {
-        throw Exception(
-          responseData["message"] ?? "Something went wrong",
-        );
-      }
+      await addBranchFunction(body: body);
 
       await getProviderBranches(fromSubmit: true);
     } catch (e) {
       emit(
         BranchError(
-          e.toString(),
+          e.toString().replaceFirst('Exception: ', ''),
         ),
       );
     }

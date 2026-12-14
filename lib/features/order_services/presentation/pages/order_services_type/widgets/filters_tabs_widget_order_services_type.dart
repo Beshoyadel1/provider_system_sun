@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../../../../../features/cars_haraj_page/data/model/filter_orders_model/filter_orders_model.dart';
@@ -58,6 +60,7 @@ class _FiltersTabsWidgetOrderServicesTypeState
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             TabBar(
+              labelPadding: const EdgeInsetsDirectional.only(end: 8),
               tabAlignment: TabAlignment.start,
               controller: _tabController,
               isScrollable: true,
@@ -68,8 +71,11 @@ class _FiltersTabsWidgetOrderServicesTypeState
                 final isSelected = selectedIndex == index;
 
                 return Tab(
+                  height: math.max(
+                    44,
+                    MediaQuery.textScalerOf(context).scale(16) * 1.5 + 16,
+                  ),
                   child: Container(
-                    width: 150,
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                     decoration: BoxDecoration(

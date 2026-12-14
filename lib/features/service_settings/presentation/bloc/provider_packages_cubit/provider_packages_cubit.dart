@@ -42,7 +42,8 @@ class ProviderPackagesCubit extends Cubit<ProviderPackagesState> {
     if (_providerIdLoader != null) return _providerIdLoader();
     final user = await AuthLocalStorage.getUser();
     final id = user?.userid;
-    if (id == null || id <= 0) throw StateError(AppLanguageKeys.providerNotFound);
+    if (id == null || id <= 0)
+      throw StateError(AppLanguageKeys.providerNotFound);
     return id;
   }
 

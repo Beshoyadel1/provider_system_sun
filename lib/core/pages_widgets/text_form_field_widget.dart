@@ -176,6 +176,7 @@ class _TextFormFieldWidgetState extends State<TextFormFieldWidget> {
       height: widget.showValidationMessage ? null : widget.textFormHeight,
       child: TextFormField(
         onChanged: widget.onChanged,
+        onEditingComplete: widget.onEditingComplete,
         onTap: widget.isDatePicker == true ? widget.onPressedDate : null,
         controller: widget.textFormController,
         focusNode: widget.focusNode ?? internalFocusNode,

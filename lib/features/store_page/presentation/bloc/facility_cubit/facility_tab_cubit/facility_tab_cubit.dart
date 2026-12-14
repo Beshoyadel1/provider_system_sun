@@ -14,6 +14,7 @@ class FacilityTabCubit extends Cubit<FacilityTabState> {
   static const int facilityDataTabIndex = 0;
   static const int branchesTabIndex = 1;
   static const int workingHoursTabIndex = 2;
+  static const int serviceVisibilityTabIndex = 4;
 
   FacilityTabCubit({int initialIndex = 0})
       : selectedIndex = initialIndex,

@@ -163,6 +163,7 @@ class ProviderEmployeesCubit extends Cubit<ProviderEmployeesState> {
     bool? spareparts,
     bool? servicepackage,
     bool? petrol,
+    bool? cancelPetrolFill,
   }) {
     final oldPermissions =
         selectedPermissions ??
@@ -192,6 +193,7 @@ class ProviderEmployeesCubit extends Cubit<ProviderEmployeesState> {
 
           petrol:
           petrol,
+          cancelPetrolFill: cancelPetrolFill,
         );
 
 
