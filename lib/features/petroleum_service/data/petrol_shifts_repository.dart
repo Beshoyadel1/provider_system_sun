@@ -16,8 +16,21 @@ class PetrolShiftsRepository {
     return id != null && id > 0 ? id : user?.userid ?? 0;
   }
 
-  Future<Map<String, dynamic>> summary(int providerId) async =>
-      _get('GetProviderPetrolSummary', {'providerId': providerId});
+  Future<PetrolSettlementSummary> summary(int providerId) async =>
+      PetrolSettlementSummary.fromJson(
+        await _get('GetProviderPetrolSummary', {'providerId': providerId}),
+      );
+
+  Future<({bool canSettle, int pendingShifts})> settlementEligibility(
+      int providerId) async {
+    final data = await _get('CanSettle', {'providerId': providerId});
+    final canSettle = data['canSettle'];
+    final pendingShifts = int.tryParse('${data['pendingShifts']}');
+    if (canSettle is! bool || pendingShifts == null || pendingShifts < 0) {
+      throw const PetrolShiftsException();
+    }
+    return (canSettle: canSettle, pendingShifts: pendingShifts);
+  }
 
   Future<List<Map<String, dynamic>>> settlements(int providerId) async {
     final response = await Network.getDataWithParams(
@@ -33,20 +46,27 @@ class PetrolShiftsRepository {
     required int page,
     int? status,
   }) async {
-    Future<Map<String, dynamic>> fetch(int number) =>
-        _get('GetProviderShifts', {
-          'providerId': providerId,
-          if (status != null) 'status': status,
-          'page': number,
-          'pageSize': branchId > 0 ? 100 : pageSize,
-        });
+    Future<({List<Map<String, dynamic>> rows, int pageCount})> fetch(
+        int number) async {
+      final data = await _get('GetProviderShifts', {
+        'providerId': providerId,
+        if (status != null) 'status': status,
+        'page': number,
+        'pageSize': pageSize,
+      });
+      final rows = _rows(data['data'] ?? data['items']);
+      final totalCount = int.tryParse('${data['totalCount']}');
+      final responsePageSize = _int(data['pageSize']);
+      final effectivePageSize =
+          responsePageSize > 0 ? responsePageSize : pageSize;
+      final pages = totalCount != null && totalCount >= 0
+          ? (totalCount / effectivePageSize).ceil()
+          : _int(data['pageCount'] ?? data['totalPages']);
+      return (rows: rows, pageCount: pages);
+    }
 
     if (branchId <= 0) {
-      final response = await fetch(page);
-      return (
-        rows: _rows(response['data']),
-        pageCount: _int(response['pageCount']),
-      );
+      return fetch(page);
     }
 
     // The bundled endpoint pages by station and status. Apply branch scope
@@ -56,10 +76,10 @@ class PetrolShiftsRepository {
     var pageCount = 1;
     do {
       final response = await fetch(serverPage++);
-      rows.addAll(_rows(response['data']).where((row) {
+      rows.addAll(response.rows.where((row) {
         return _int(shiftOf(row)['branchId']) == branchId;
       }));
-      pageCount = _int(response['pageCount']);
+      pageCount = response.pageCount;
     } while (serverPage <= pageCount);
 
     return (
@@ -92,7 +112,7 @@ class PetrolShiftsRepository {
     final response = await Network.postDataWithBody({
       'SHIFTID': shiftId,
       'PROVIDERID': providerId,
-      if (rejectionReason != null) 'REASON': rejectionReason,
+      'REASON': rejectionReason ?? '',
     }, '$_base/$action');
     _unwrap(response.statusCode, response.data);
   }
@@ -110,7 +130,7 @@ class PetrolShiftsRepository {
     if (status == null ||
         status < 200 ||
         status >= 300 ||
-        json['success'] == false) {
+        json['success'] != true) {
       throw PetrolShiftsException(json['message']?.toString());
     }
     return json['data'];
@@ -128,6 +148,46 @@ class PetrolShiftsRepository {
   }
 
   static int _int(Object? value) => int.tryParse('$value') ?? 0;
+}
+
+class PetrolSettlementSummary {
+  const PetrolSettlementSummary({
+    this.totalGross,
+    this.commission,
+    this.commissionValue,
+    this.commissionType,
+    this.netPayable,
+    this.approvedUnsettledAmount,
+    this.approvedUnsettledTax,
+    this.netToTransfer,
+  });
+
+  final num? totalGross;
+  final num? commission;
+  final num? commissionValue;
+  final int? commissionType;
+  final num? netPayable;
+  final num? approvedUnsettledAmount;
+  final num? approvedUnsettledTax;
+  final num? netToTransfer;
+
+  factory PetrolSettlementSummary.fromJson(Map<String, dynamic> data) {
+    num? amount(String key) => num.tryParse('${data[key]}');
+    final summary = PetrolSettlementSummary(
+      totalGross: amount('totalGross'),
+      commission: amount('commission'),
+      commissionValue: amount('commissionValue'),
+      commissionType: int.tryParse('${data['commissionType']}'),
+      netPayable: amount('netPayable'),
+      approvedUnsettledAmount: amount('approvedUnsettledAmount'),
+      approvedUnsettledTax: amount('approvedUnsettledTax'),
+      netToTransfer: amount('netToTransfer'),
+    );
+    if (summary.netPayable == null && summary.netToTransfer == null) {
+      throw const PetrolShiftsException();
+    }
+    return summary;
+  }
 }
 
 class PetrolShiftsException implements Exception {

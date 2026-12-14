@@ -22,6 +22,7 @@ import '../../../../../../core/cubit/app_cubit/app_states.dart';
 import '../../../../../../core/utilies/map_of_all_app.dart';
 import '../../../../../../core/theming/colors.dart';
 import '../../../../../../../core/general_models/pages_model.dart';
+import 'store_widgets/page_name_function.dart';
 
 class StorePage extends StatefulWidget {
   const StorePage({super.key});
@@ -52,7 +53,7 @@ class _StorePageState extends State<StorePage> {
     );
 
     getIt<ServiceSettingsCubit>().getMainServices();
-    _loadServiceVisibility();
+    _serviceVisibility.refresh();
 
     final dashboardPage = appPages.firstWhere(
       (e) => e.number == PagesOfAllApp.dashboardPageNumber,
@@ -72,12 +73,6 @@ class _StorePageState extends State<StorePage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _checkBookingSetup();
     });
-  }
-
-  void _loadServiceVisibility() {
-    _serviceVisibility.loadCatalog(
-      getIt<ServiceSettingsCubit>().allServices,
-    );
   }
 
   Future<void> _checkBookingSetup() async {
@@ -145,6 +140,22 @@ class _StorePageState extends State<StorePage> {
 
     return MultiBlocListener(
       listeners: [
+        BlocListener<ServiceVisibilityCubit, ServiceVisibilityState>(
+          bloc: _serviceVisibility,
+          listenWhen: (previous, current) =>
+              current.workingServices != null &&
+              current.workingServices != previous.workingServices,
+          listener: (context, visibility) {
+            final visible = visibleStoreSections(visibility).toSet();
+            _appCubit.hideServicePages({
+              for (final page in appPages)
+                if (!visible.contains(page)) ...[
+                  page.number,
+                  ...page.children.map((child) => child.number),
+                ],
+            });
+          },
+        ),
         BlocListener<ServiceSettingsCubit, ServiceSettingsState>(
           bloc: getIt<ServiceSettingsCubit>(),
           listener: (context, state) {
@@ -153,7 +164,6 @@ class _StorePageState extends State<StorePage> {
                 context,
                 _branchCubit.selectedBranchId,
               );
-              _loadServiceVisibility();
             }
           },
         ),

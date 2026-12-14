@@ -1,6 +1,5 @@
 import 'package:sun_web_system/core/language/language_constant.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../service_visibility_cubit.dart';
 import 'package:sun_web_system/core/theming/auth_local_storage.dart';
 import 'package:sun_web_system/features/service_settings/data/datasource/create_service_package_datasource/create_service_package_repository.dart';
 import 'package:sun_web_system/features/service_settings/data/model/create_service_package_model/create_service_package_request.dart';
@@ -90,7 +89,6 @@ class ProviderPackagesCubit extends Cubit<ProviderPackagesState> {
         ),
       );
 
-      ServiceVisibilityCubit.assignmentsChanged();
       if (!isClosed) emit(ProviderPackagesDeleteSuccess()); // ✅
     } catch (e) {
       if (!isClosed) emit(ProviderPackagesError(e.toString()));
@@ -130,7 +128,6 @@ class ProviderPackagesCubit extends Cubit<ProviderPackagesState> {
         ),
       );
 
-      ServiceVisibilityCubit.assignmentsChanged();
       if (!isClosed) emit(ProviderPackagesCreateSuccess());
     } catch (e) {
       if (!isClosed) emit(ProviderPackagesError(e.toString()));
@@ -172,7 +169,6 @@ class ProviderPackagesCubit extends Cubit<ProviderPackagesState> {
         ),
       );
 
-      ServiceVisibilityCubit.assignmentsChanged();
       if (!isClosed) emit(ProviderPackagesUpdateSuccess()); // ✅
     } catch (e) {
       if (!isClosed) emit(ProviderPackagesError(e.toString()));

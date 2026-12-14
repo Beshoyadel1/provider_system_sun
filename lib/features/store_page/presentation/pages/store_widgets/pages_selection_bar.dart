@@ -12,6 +12,7 @@ import '../../../../../core/utilies/map_of_all_app.dart';
 import '../../../../../core/theming/assets.dart';
 import '../../../../../core/theming/colors.dart';
 import 'column_of_pages_widget.dart';
+import 'page_name_function.dart';
 
 class PagesSelectionBar extends StatefulWidget {
   const PagesSelectionBar({super.key});
@@ -71,28 +72,21 @@ class _PagesSelectionBarState extends State<PagesSelectionBar> {
                               bloc: getIt<ServiceVisibilityCubit>(),
                               builder: (context, visibility) => Column(
                                 children: [
-                                  for (final page in appPages)
-                                    if ((page.number !=
-                                                PagesOfAllApp.carPageNumber ||
-                                            visibility.workingServices
-                                                    ?.harageEnabled ==
-                                                true) &&
-                                        (page.serviceId == null ||
-                                            visibility.isEnabled(
-                                                page.serviceId!))) ...[
-                                      ColumnOfPagesWidget(
-                                        key: ValueKey(page.number),
-                                        pageNode: page,
-                                        appCubit: _appCubit,
-                                        isMobile: isMobile,
+                                  for (final page
+                                      in visibleStoreSections(visibility)) ...[
+                                    ColumnOfPagesWidget(
+                                      key: ValueKey(page.number),
+                                      pageNode: page,
+                                      appCubit: _appCubit,
+                                      isMobile: isMobile,
+                                    ),
+                                    if (_appCubit.selectedPageIndex !=
+                                        page.number)
+                                      const Divider(
+                                        thickness: 1,
+                                        color: AppColors.whiteColor,
                                       ),
-                                      if (_appCubit.selectedPageIndex !=
-                                          page.number)
-                                        const Divider(
-                                          thickness: 1,
-                                          color: AppColors.whiteColor,
-                                        ),
-                                    ],
+                                  ],
                                 ],
                               ),
                             );

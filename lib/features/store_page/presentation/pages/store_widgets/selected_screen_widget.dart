@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sun_web_system/features/service_settings/presentation/bloc/service_visibility_cubit.dart';
 import '../../../../../core/cubit/app_cubit/app_cubit.dart';
 import '../../../../../core/cubit/app_cubit/app_states.dart';
 import '../../../../../core/setup_git_it.dart';
 import 'page_name_function.dart';
-import '../../../../../core/utilies/map_of_all_app.dart';
 
 class SelectedScreenWidget extends StatefulWidget {
   const SelectedScreenWidget({super.key});
@@ -33,12 +33,17 @@ class _SelectedScreenWidgetState extends State<SelectedScreenWidget> {
             width: double.infinity,
             padding: const EdgeInsetsDirectional.all(5),
             color: Colors.grey.withValues(alpha: 0.1),
-            child: SafeArea(
-              top: false,
-              child: draft?.page ??
-                  findPageByNumber(_appCubit.selectedPageIndex, appPages)
-                      ?.page ??
-                  const SizedBox.shrink(),
+            child: BlocBuilder<ServiceVisibilityCubit, ServiceVisibilityState>(
+              bloc: getIt<ServiceVisibilityCubit>(),
+              builder: (context, visibility) {
+                final page = findPageByNumber(_appCubit.selectedPageIndex,
+                    visibleStoreSections(visibility));
+                return SafeArea(
+                  top: false,
+                  child: (page == null ? null : draft?.page ?? page.page) ??
+                      const SizedBox.shrink(),
+                );
+              },
             ),
           ),
         );

@@ -52,9 +52,6 @@ class AppLocalizations {
       AppLanguageKeys.serviceVisibility: 'تشغيل الخدمات',
       AppLanguageKeys.serviceVisibilityScope:
           'تسري هذه الإعدادات على كل فروع المنشأة وتؤثر على صلاحيات الموظفين.',
-      AppLanguageKeys.serviceVisibilityLocked: 'لا يمكن إيقاف قسم فيه خدمات نشطة للمنشأة.',
-      AppLanguageKeys.serviceVisibilityUnavailable:
-          'تعذر التحقق من الخدمات المضافة',
       AppLanguageKeys.serviceVisibilitySaveFailed:
           'تعذر حفظ إعدادات تشغيل الخدمات. حاول مرة أخرى.',
       AppLanguageKeys.serviceVisibilityNoEnabled: 'لا توجد خدمات مفعّلة للمنشأة.',
@@ -1641,10 +1638,6 @@ class AppLocalizations {
       AppLanguageKeys.serviceVisibility: 'Service availability',
       AppLanguageKeys.serviceVisibilityScope:
           'These settings apply to every branch and affect employee permissions.',
-      AppLanguageKeys.serviceVisibilityLocked:
-          'This category has active services and cannot be disabled.',
-      AppLanguageKeys.serviceVisibilityUnavailable:
-          'Unable to verify added services',
       AppLanguageKeys.serviceVisibilitySaveFailed:
           'Unable to save service availability. Try again.',
       AppLanguageKeys.serviceVisibilityNoEnabled:
