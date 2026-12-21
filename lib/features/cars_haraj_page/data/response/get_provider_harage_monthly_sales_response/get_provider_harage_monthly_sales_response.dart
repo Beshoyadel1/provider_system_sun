@@ -12,14 +12,17 @@ class GetProviderHarageMonthlySalesResponse {
       Map<String, dynamic> json) {
     json = ApiJson.object(json);
 
-    final data = json['data'];
-
-    return GetProviderHarageMonthlySalesResponse(
-      monthlySales:
-      (data['monthlySales'] as List<dynamic>?)
-          ?.map((e) => HaragMonthlySaleModel.fromJson(e))
-          .toList() ??
-          [],
-    );
+    final entries = json['data']['monthlySales'] as List<dynamic>? ?? [];
+    final points = <HaragMonthlySaleModel>[];
+    for (final entry in entries) {
+      if (entry is num) {
+        points.add(HaragMonthlySaleModel(label: '', value: entry));
+      } else if (entry is Map<String, dynamic>) {
+        points.add(HaragMonthlySaleModel.fromJson(entry));
+      } else {
+        throw const FormatException('Invalid monthlySales entry');
+      }
+    }
+    return GetProviderHarageMonthlySalesResponse(monthlySales: points);
   }
 }

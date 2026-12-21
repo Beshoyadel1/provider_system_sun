@@ -10,10 +10,10 @@ import '../../../../../../../../../core/language/language_constant.dart';
 import '../../../../../../../../../core/pages_widgets/general_widgets/navigate_to_page_widget.dart';
 import '../../../../../../../core/pages_widgets/general_widgets/custom_container.dart';
 import '../../../../../../../features/cars_haraj_page/presentation/custom_widget/widget_design_list_harag.dart';
-import '../../../../../../../features/internal_services/presentation/pages/internal_orders/custom_widget/text_empty_view_data.dart';
 
 class AvailableListCars extends StatelessWidget {
-  const AvailableListCars({super.key});
+  const AvailableListCars({super.key, required this.onAdd});
+  final VoidCallback onAdd;
 
   @override
   Widget build(BuildContext context) {
@@ -35,22 +35,28 @@ class AvailableListCars extends StatelessWidget {
           return const SizedBox();
         }
 
-        final data = state.response?.data;
-
-        if (data == null) {
-          return const Center(
-            child: TextEmptyViewData(),
-          );
-        }
-
-        final harages = [...(data.data ?? [])];
-
+        final harages = [...?state.response?.data?.data];
         if (harages.isEmpty) {
-          return const Center(
-            child: TextEmptyViewData(),
-          );
+          return Center(
+              child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 24),
+            child: Column(children: [
+              const CircleAvatar(
+                  radius: 28,
+                  backgroundColor: Color(0xffffeee3),
+                  child: Icon(Icons.directions_car_outlined,
+                      size: 30, color: Color(0xffc45011))),
+              const SizedBox(height: 12),
+              LocalizedText(AppLanguageKeys.harajEmptyCars,
+                  style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: 12),
+              FilledButton.icon(
+                  onPressed: onAdd,
+                  icon: const Icon(Icons.add),
+                  label: const LocalizedText(AppLanguageKeys.harajAddFirstCar)),
+            ]),
+          ));
         }
-
         // Sort by date: newest first
         harages.sort((a, b) {
           final dateA = DateTime.tryParse(a.releaseDate ?? '');
@@ -112,8 +118,8 @@ class AvailableListCars extends StatelessWidget {
 
                   if (result == true && context.mounted) {
                     await context.read<HaragCubit>().getUserHarages(
-                      currentPage: 1,
-                    );
+                          currentPage: 1,
+                        );
                   }
                 },
               );

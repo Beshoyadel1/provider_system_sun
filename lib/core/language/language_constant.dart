@@ -374,6 +374,12 @@ class AppLanguageKeys {
   static const String latinName = 'latinName';
   static const String items = 'items';
   static const String create = 'create';
+  static const String harajSoldStats = 'harajSoldStats';
+  static const String harajProfit = 'harajProfit';
+  static const String harajProfitUnavailable = 'harajProfitUnavailable';
+  static const String harajNoSales = 'harajNoSales';
+  static const String harajEmptyCars = 'harajEmptyCars';
+  static const String harajAddFirstCar = 'harajAddFirstCar';
   static const String carMarketSales = 'carMarketSales';
   static const String rejectionReason = 'rejectionReason';
   static const String orderInProgress = 'orderInProgress';

@@ -12,14 +12,17 @@ class GetProviderHarageDataPointsResponse {
       Map<String, dynamic> json) {
     json = ApiJson.object(json);
 
-    final data = json['data'];
-
-    return GetProviderHarageDataPointsResponse(
-      dataPoints:
-      (data['dataPoints'] as List<dynamic>?)
-          ?.map((e) => HaragDataPointsModel.fromJson(e))
-          .toList() ??
-          [],
-    );
+    final entries = json['data']['dataPoints'] as List<dynamic>? ?? [];
+    final points = <HaragDataPointsModel>[];
+    for (final entry in entries) {
+      if (entry is num) {
+        points.add(HaragDataPointsModel(label: '', value: entry));
+      } else if (entry is Map<String, dynamic>) {
+        points.add(HaragDataPointsModel.fromJson(entry));
+      } else {
+        throw const FormatException('Invalid dataPoints entry');
+      }
+    }
+    return GetProviderHarageDataPointsResponse(dataPoints: points);
   }
 }

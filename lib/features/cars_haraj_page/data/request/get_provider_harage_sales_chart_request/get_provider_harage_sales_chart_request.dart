@@ -14,9 +14,9 @@ class GetProviderHarageSalesChartRequest {
   Map<String, dynamic> toJson() {
     return {
       "providerId": providerId??0,
-      "startDate": startDate??"",
-      "endDate": endDate??"",
-      "branchId": branchId??0,
+      if (startDate?.isNotEmpty == true) "startDate": startDate,
+      if (endDate?.isNotEmpty == true) "endDate": endDate,
+      if ((branchId ?? 0) > 0) "branchId": branchId,
     };
   }
 }

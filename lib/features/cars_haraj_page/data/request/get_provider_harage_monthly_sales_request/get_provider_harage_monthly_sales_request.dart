@@ -10,7 +10,7 @@ class GetProviderHarageMonthlySalesRequest {
   Map<String, dynamic> toJson() {
     return {
       "providerId": providerId??0,
-      "branchId": branchId??0,
+      if ((branchId ?? 0) > 0) "branchId": branchId,
     };
   }
 }
