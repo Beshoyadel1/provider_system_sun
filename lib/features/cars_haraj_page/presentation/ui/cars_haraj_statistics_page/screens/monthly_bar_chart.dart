@@ -1,37 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:sun_web_system/core/language/language_constant.dart';
 import '../../car_haraj_orders_page/screens/bar_chart_data_widget.dart';
-import '../../../../../../../core/language/language_constant.dart';
-import '../../../../../../../core/theming/fonts.dart';
-import '../../../../../../../core/pages_widgets/general_widgets/custom_container.dart';
-import '../../../../../../../core/theming/text_styles.dart';
+import 'haraj_summary.dart';
 
 class MonthlyBarChart extends StatelessWidget {
   const MonthlyBarChart({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return CustomContainer(
-      isSelected: false,
-      onTap: () {},
-      typeWidget: const Column(
-        spacing: 10,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-           TextInAppWidget(
-            text: AppLanguageKeys.carMarketSales,
-            textSize: 16,
-            fontWeightIndex: FontSelectionData.regularFontFamily,
-          ),
-          //  TextInAppWidget(
-          //   text: AppLanguageKeys.priceKey,
-          //   textSize: 16,
-          //   fontWeightIndex: FontSelectionData.regularFontFamily,
-          //   textColor: AppColors.orangeColor,
-          // ),
-          BarChartDataWidget()
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => HarajPanel(
+        title: AppLanguageKeys.carMarketSales,
+        icon: Icons.bar_chart_rounded,
+        child: HarajDataView(
+            load: loadMonthlySales,
+            builder: (sales) => sales.every((sale) => sale.value == 0)
+                ? const HarajNotice(
+                    Icons.bar_chart_outlined, AppLanguageKeys.harajNoSales)
+                : BarChartDataWidget(sales: sales)),
+      );
 }

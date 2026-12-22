@@ -7,7 +7,7 @@ class AppFonts {
 }
 
 class AppInfo {
-  static const String version = '1.0.2';
+  static const String version = '1.0.4';
 }
 
 Map<String, String> myHeaders = {

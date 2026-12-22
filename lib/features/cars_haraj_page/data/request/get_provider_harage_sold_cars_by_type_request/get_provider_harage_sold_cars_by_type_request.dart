@@ -10,7 +10,7 @@ class GetProviderHarageSoldCarsByTypeRequest {
   Map<String, dynamic> toJson() {
     return {
       "providerId": providerId,
-      "branchId": branchId,
+      if (branchId > 0) "branchId": branchId,
     };
   }
 }

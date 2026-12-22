@@ -106,16 +106,16 @@ List<NotificationModel> _notificationItems(dynamic raw) {
   if (raw is! List) {
     throw const FormatException('Invalid notifications list');
   }
-  return raw.map((item) {
+  final items = <NotificationModel>[];
+  for (final item in raw) {
     if (item is! Map) {
       throw const FormatException('Invalid notification record');
     }
     final notification = NotificationModel.fromJson(ApiJson.object(item));
-    if ((notification.id ?? 0) <= 0) {
-      throw const FormatException('Notification ID is missing');
-    }
-    return notification;
-  }).toList();
+    // Only records with a server ID can be reconciled or marked as viewed.
+    if ((notification.id ?? 0) > 0) items.add(notification);
+  }
+  return items;
 }
 
 class NotificationModel {
@@ -219,7 +219,7 @@ class NotificationModel {
       payload: map['type'] != null || map['eventtype'] != null
           ? NotificationPayload(json)
           : null,
-      id: parseInt(map["id"]),
+      id: parseInt(map["id"]) ?? parseInt(map["notificationid"]),
       title: map["title"]?.toString(),
       latinTitle: map["latintitle"]?.toString(),
       description: map["description"]?.toString(),

@@ -1,4 +1,6 @@
 import 'package:dio/dio.dart';
+// import 'package:flutter/foundation.dart';
+// import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import '../api_json.dart';
 import 'package:sun_web_system/core/api/dio_function/api_constants.dart';
 import '../../constants.dart';
@@ -48,6 +50,18 @@ class Network {
       ),
     );
 
+    // if (kDebugMode) {
+    //   dio.interceptors.add(
+    //     PrettyDioLogger(
+    //       requestHeader: true,
+    //       requestBody: true,
+    //       responseHeader: true,
+    //       responseBody: true,
+    //       error: true,
+    //       compact: false,
+    //     ),
+    //   );
+    // }
     return dio;
   }
 
